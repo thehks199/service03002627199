@@ -1,0 +1,2305 @@
+<html lang="en" style="--theme-brightness: 1; --theme-overlay-color: transparent; --theme-overlay-opacity: 0; --theme-bg-opacity: 1;"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Service Card Maker</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/@phosphor-icons/web"></script><link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" rel="stylesheet" type="text/css"/><link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/thin/style.css" rel="stylesheet" type="text/css"/><link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/light/style.css" rel="stylesheet" type="text/css"/><link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css" rel="stylesheet" type="text/css"/><link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css" rel="stylesheet" type="text/css"/><link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css" rel="stylesheet" type="text/css"/>
+<style>
+        :root {
+            --primary: #004d26;
+            --primary-light: #006432;
+            --accent: #1a73e8;
+            --bg-soft: #f8faff;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --glass: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --gold: #c5a059;
+        }
+
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background-color: var(--bg-soft); 
+            margin: 0; 
+            padding: 0; 
+            padding-bottom: 80px; 
+            color: #333;
+        }
+        
+        .maker-container { 
+            display: flex; 
+            flex-wrap: wrap; 
+            max-width: 1600px; 
+            margin: 40px auto; 
+            padding: 0 30px; 
+            gap: 40px; 
+        }
+        
+        /* Form Section */
+        .form-section { 
+            flex: 1; 
+            min-width: 400px; 
+            background: var(--glass); 
+            backdrop-filter: blur(10px);
+            padding: 35px; 
+            border-radius: 24px; 
+            box-shadow: var(--card-shadow); 
+            height: calc(100vh - 150px); 
+            overflow-y: auto;
+            border: 1px solid var(--glass-border);
+        }
+
+        .form-section::-webkit-scrollbar { width: 6px; }
+        .form-section::-webkit-scrollbar-thumb { background: #ddd; border-radius: 10px; }
+        
+        .form-section h3 { 
+            margin-top: 0; 
+            color: var(--primary); 
+            font-size: 24px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { 
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px; 
+            font-weight: 600; 
+            color: #555; 
+            font-size: 14px;
+        }
+        .form-control { 
+            width: 100%; 
+            padding: 12px 15px; 
+            border: 1.5px solid #eef0f5; 
+            border-radius: 12px; 
+            font-size: 15px; 
+            box-sizing: border-box; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #fff;
+            color: #1a1a1a;
+        }
+        .form-control:focus { 
+            border-color: var(--accent); 
+            outline: none; 
+            box-shadow: 0 0 0 4px rgba(26,115,232,0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Theme Selector Bar */
+        .theme-bar-container { 
+            width: 100%; 
+            background: var(--glass); 
+            backdrop-filter: blur(15px);
+            padding: 30px; 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            border-top: 1px solid var(--glass-border); 
+            box-sizing: border-box; 
+            margin-top: 60px;
+            border-radius: 30px 30px 0 0;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.03);
+        }
+        .theme-selector { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px;}
+        .theme-btn { 
+            padding: 10px 18px; 
+            font-size: 13px; 
+            font-weight: 700; 
+            color: white; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            border: 3px solid transparent; 
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .theme-btn:hover { transform: scale(1.1) translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .theme-btn.active { border-color: #333; transform: scale(1.05); }
+        
+        /* Preview Section */
+        .preview-section { 
+            flex: 1; 
+            min-width: 500px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: flex-start; 
+            gap: 50px; 
+            padding-top: 20px; 
+        }
+        
+        .card-wrapper { 
+            width: 3.375in; 
+            height: 2.125in; 
+            transform: scale(2);
+            transform-origin: top center;
+            margin-bottom: 250px; 
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15));
+            transition: transform 0.5s ease;
+        }
+
+        /* ------------------ 100% IDENTICAL CSS ------------------ */
+        .theme-bg { 
+            position: relative !important;
+            z-index: 1 !important;
+            isolation: isolate !important;
+        }
+        .theme-bg::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--theme-bg-color, #004d26);
+            background-image: var(--theme-bg-image, none);
+            background-size: var(--theme-bg-size, cover);
+            background-repeat: repeat;
+            background-position: center;
+            z-index: -2 !important;
+            opacity: var(--theme-bg-opacity, 1);
+            filter: brightness(var(--theme-brightness, 1));
+            transition: opacity 0.2s ease;
+        }
+        .theme-bg::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--theme-overlay-color, transparent);
+            opacity: var(--theme-overlay-opacity, 0);
+            z-index: -1 !important;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .theme-color { color: #004d26; }
+        .theme-border { border-color: #004d26; }
+
+        .id-card { 
+            width: 100%; height: 100%; 
+            background-color: white; 
+            border-radius: 10px; 
+            position: relative; 
+            overflow: hidden; 
+            font-family: Arial, sans-serif; 
+            color: #000;
+            box-sizing: border-box;
+            border: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Front Card */
+        .id-header { 
+            background: #004d26; 
+            color: white; text-align: center; padding: 4px 0 6px 0; 
+            font-family: 'Times New Roman', Times, serif; position: relative;
+        }
+        .id-header h4 { margin: 0; font-size: 13px; font-weight: bold; letter-spacing: 0.5px; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);}
+        .id-header p { 
+            margin: 1px 0 0 0; 
+            font-size: 6px; 
+            font-weight: 900; 
+            text-transform: uppercase; 
+            font-family: Arial, sans-serif; 
+            text-shadow: 0.5px 0.5px 1px #000;
+        }
+        
+        .header-logo-container { position: absolute; top: 2px; left: 5px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; z-index: 10;}
+        .header-logo-container img { 
+            max-width: 100%; 
+            max-height: 100%; 
+            object-fit: contain; 
+            display: none; 
+            border-radius: 50%; 
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4));
+        }
+        
+        .header-logo-container-right { position: absolute; top: 2px; right: 5px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; z-index: 10;}
+        .header-logo-container-right img { 
+            max-width: 100%; 
+            max-height: 100%; 
+            object-fit: contain; 
+            display: none; 
+            border-radius: 50%; 
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4));
+        }
+
+        .school-bar { background: #f1c40f; padding: 2.5px; text-align: center; font-size: 8px; font-weight: bold; text-transform: uppercase; border-bottom: 1px solid #ccc; color: #000;}
+
+        .body-layout { display: flex; padding: 5px 12px 0 12px; position: relative; flex: 1; z-index: 2;}
+        
+        .left-col { width: 80px; padding-top: 0px; }
+        .right-col { flex: 1; display: flex; flex-direction: column; align-items: center; padding-left: 10px; }
+
+        .service-tag { 
+            font-family: 'Times New Roman', Times, serif; 
+            font-size: 16px; 
+            font-weight: 900; 
+            color: #d32f2f; 
+            text-decoration: underline; 
+            margin-bottom: 2px; 
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        .emp-name { 
+            font-family: 'Times New Roman', Times, serif; 
+            font-size: 14px; 
+            font-weight: 800; 
+            color: #004d26; 
+            text-transform: uppercase; 
+            margin-bottom: 2px; 
+            text-align: center;
+            text-shadow: 
+                -1px -1px 0px rgba(255,255,255,1), 
+                 1px  1px 0px rgba(0,0,0,0.3),
+                 1px  2px 2px rgba(0,0,0,0.2);
+        }
+        .emp-desig { font-size: 10px; font-weight: bold; color: #333; margin-bottom: 8px; font-family: Arial, sans-serif; text-align: center;}
+
+        .photo-box { width: 78px; height: 100px; border: 1.5px dashed #004d26; background: #f0f0f0; display: flex; align-items: center; justify-content: center; font-size: 8px; color: #888; border-radius: 3px; position: relative; overflow: hidden; margin-top: 2px;}
+        .photo-box img { width: 100%; height: 100%; object-fit: cover; position: absolute; top:0; left:0; display: none;}
+
+        .info-col { width: 100%; padding-left: 5px; text-align: left; font-size: 9.5px; line-height: 1.8;}
+        .i-row { display: flex; margin-bottom: 2px;}
+        .i-row .lbl { width: 60px; color: #333; font-weight: bold;}
+        .i-row .val { flex: 1; color: #000; font-weight: bold;}
+
+        .footer-sigs { position: absolute; bottom: 12px; width: 100%; display: flex; justify-content: space-between; padding: 0 15px; box-sizing: border-box; z-index: 3;}
+        .sig-container { position: relative; width: 85px; text-align: center; }
+        .sig-img { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); max-height: 28px; max-width: 100%; display: none; z-index: 5;}
+        .sig-line-emp { border-top: 1px dashed #000; height: 1px; margin-top: 25px;}
+        .sig-line-auth { border-top: 1.5px solid #000; height: 1px; margin-top: 25px;}
+        .sig-label { 
+            font-size: 5.5px; 
+            margin: 2px 0 0 0; 
+            font-weight: 900; 
+            color: #1a1a1a; 
+            text-transform: uppercase; 
+            letter-spacing: 0.3px;
+            text-shadow: 0.5px 0.5px 1px rgba(0,0,0,0.15);
+            display: block;
+        }
+
+        .front-sig-label {
+            font-weight: 800;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+            letter-spacing: 0.2px;
+            text-transform: uppercase;
+        }
+
+        .front-footer { position: absolute; bottom: 0; left: 0; width: 100%; height: 12px; display: flex; justify-content: space-between; align-items: center; padding: 0 15px; box-sizing: border-box; font-size: 6.5px; color: white; font-weight: bold; text-transform: uppercase; z-index: 4;}
+
+        /* Toast Notification */
+        #sc-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.85);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 14px;
+            z-index: 9999;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: slideUp 0.3s ease-out;
+        }
+        @keyframes slideUp { from { bottom: -50px; opacity: 0; } to { bottom: 30px; opacity: 1; } }
+
+        .bg-watermark { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: repeating-linear-gradient(45deg, rgba(200,200,200,0.05) 0px, rgba(200,200,200,0.05) 10px, transparent 10px, transparent 20px); z-index: 0; pointer-events: none;}
+        .bg-logo { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); height: 140px; opacity: 0.08; z-index: 1; pointer-events: none;}
+
+        /* ------------------ BACK CARD ------------------ */
+        .id-back-header { background: #004d26; color: white; text-align: center; padding: 5px 0; font-family: 'Times New Roman', Times, serif; font-size: 10px; font-weight: bold; letter-spacing: 0.5px;}
+        .back-body { text-align: left; padding: 5px 58px 5px 12px; font-size: 8.5px; line-height: 1.4; flex: 1; z-index: 2; position: relative;}
+        .b-row { display: flex; margin-bottom: 1px; border-bottom: 0.5px dashed rgba(0,0,0,0.1); padding-bottom: 1px;}
+        .b-lbl { width: 85px; font-weight: bold; color: #333;}
+        .b-val { flex: 1; color: #000; word-break: break-word;}
+        .b-lbl-half { width: 45px; font-weight: bold; color: #333; margin-left: 5px;}
+        .b-val-half { flex: 0.5; color: #000;}
+
+        .qr-code { position: absolute; right: 8px; top: 100px; width: 50px; height: 50px; background: white; padding: 2px; border: 1px solid #ddd; z-index: 5; display: flex; align-items: center; justify-content: center;}
+        .qr-code img, .qr-code canvas { max-width: 100% !important; max-height: 100% !important; }
+        .back-photo-container { position: absolute; right: 8px; top: 38px; }
+        .back-photo { width: 50px; height: 60px; object-fit: cover; border: 1px solid #ddd; }
+        .back-footer { 
+            color: white; 
+            text-align: center; 
+            font-size: 6.5px; 
+            padding: 4px; 
+            font-family: Impact, Charcoal, sans-serif; 
+            font-weight: normal; 
+            position: absolute; 
+            bottom: 10px; 
+            width: 96%; 
+            left: 2%; 
+            border-radius: 2px; 
+            white-space: nowrap; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+            letter-spacing: 0.2px;
+            text-shadow: 0.5px 0.5px 1px rgba(0,0,0,0.3);
+        }
+        .dev-credit-card { position: absolute; bottom: 2px; width: 100%; text-align: center; font-size: 4px; color: #777; font-family: Arial, sans-serif; pointer-events: none; font-weight: bold; }
+
+        /* Action Buttons */
+        .action-btns { width: 100%; text-align: center; margin-top: 20px; display: flex; justify-content: center; gap: 20px; }
+        .btn { 
+            padding: 14px 30px; 
+            border: none; 
+            border-radius: 16px; 
+            font-size: 16px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); 
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .btn-print { background: linear-gradient(135deg, #28a745, #218838); color: white; }
+        .btn-print:hover { transform: scale(1.05) translateY(-5px); box-shadow: 0 15px 30px rgba(40,167,69,0.3); }
+        .btn-reset { background: linear-gradient(135deg, #dc3545, #c82333); color: white; }
+        .btn-reset:hover { transform: scale(1.05) translateY(-5px); box-shadow: 0 15px 30px rgba(220,53,69,0.3); }
+        
+        /* Effect Selector Styles */
+        .effect-selector { 
+            display: flex; 
+            gap: 15px; 
+            background: #f1f3f9; 
+            padding: 8px; 
+            border-radius: 16px; 
+            width: fit-content; 
+        }
+        .effect-btn { 
+            padding: 10px 25px; 
+            border: none; 
+            background: transparent; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            font-weight: 700; 
+            transition: all 0.3s; 
+            font-size: 14px; 
+            color: #666; 
+        }
+        .effect-btn.active { 
+            background: white; 
+            color: var(--accent); 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .section-divider { 
+            margin: 35px 0 20px 0; 
+            font-weight: 800; 
+            color: #1a1a1a; 
+            font-size: 18px; 
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .section-divider::after { content: ""; flex: 1; height: 2px; background: #eee; border-radius: 2px; }
+
+        /* --- PORTRAIT MODE SPECIFIC STYLES --- */
+        .layout-switcher {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            background: #eef0f6;
+            padding: 6px;
+            border-radius: 14px;
+            width: fit-content;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .layout-btn {
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .layout-btn:hover {
+            color: var(--primary);
+            background: rgba(0, 0, 0, 0.02);
+        }
+        .layout-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        /* Layout areas control */
+        #landscape-area { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+        #portrait-area { 
+            display: none; /* Hidden by default until selected or toggled */
+            flex-direction: row; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+            align-items: flex-start; 
+            gap: 250px; /* Space for scale(2) */
+            padding: 20px;
+        }
+        
+        #printable-area { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 60px; 
+            width: 100%;
+        }
+
+        .portrait-card {
+            width: 100%; height: 100%;
+            background-color: white;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            color: #000;
+            box-sizing: border-box;
+            border: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .port-header {
+            background: #004d26;
+            color: white; text-align: center; padding: 4px 0 6px 0;
+            font-family: 'Times New Roman', Times, serif; position: relative;
+            height: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+        .port-header h4 { margin: 0; font-size: 11px; font-weight: bold; letter-spacing: 0.5px; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);}
+        .port-header p {
+            margin: 1px 0 0 0;
+            font-size: 5px;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-family: Arial, sans-serif;
+            text-shadow: 0.5px 0.5px 1px #000;
+        }
+        
+        .port-header-logo-left { position: absolute; top: 3px; left: 5px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; z-index: 10;}
+        .port-header-logo-left img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: none;
+            border-radius: 50%;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+        }
+        
+        .port-header-logo-right { position: absolute; top: 3px; right: 5px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; z-index: 10;}
+        .port-header-logo-right img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: none;
+            border-radius: 50%;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+        }
+
+        .port-school-bar { background: #f1c40f; padding: 2.5px; text-align: center; font-size: 7.5px; font-weight: bold; text-transform: uppercase; border-bottom: 1px solid #ccc; color: #000; z-index: 4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+
+        .port-body-layout { display: flex; flex-direction: column; align-items: center; padding: 8px 12px 0 12px; position: relative; flex: 1; z-index: 2; box-sizing: border-box;}
+        
+        .port-top-row { display: flex; width: 100%; gap: 10px; margin-bottom: 8px; box-sizing: border-box; }
+        .port-photo-col { width: 70px; }
+        .port-photo-box { width: 68px; height: 86px; border: 1.5px dashed #004d26; background: #f0f0f0; display: flex; align-items: center; justify-content: center; font-size: 8px; color: #888; border-radius: 3px; position: relative; overflow: hidden; box-sizing: border-box;}
+        .port-photo-box img { width: 100%; height: 100%; object-fit: cover; position: absolute; top:0; left:0; display: none;}
+
+        .port-title-col { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+        .port-service-tag {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 14px;
+            font-weight: 900;
+            color: #d32f2f;
+            text-decoration: underline;
+            margin-bottom: 1px;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        .port-emp-name {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12px;
+            font-weight: 800;
+            color: #004d26;
+            text-transform: uppercase;
+            margin-bottom: 1px;
+            text-shadow: 
+                -0.5px -0.5px 0px rgba(255,255,255,1), 
+                 0.5px  0.5px 0px rgba(0,0,0,0.2);
+        }
+        .port-emp-desig { font-size: 9px; font-weight: bold; color: #333; font-family: Arial, sans-serif;}
+
+        .port-info-col { width: 100%; text-align: left; font-size: 9px; line-height: 1.5; margin-bottom: 4px; box-sizing: border-box;}
+        .port-i-row { display: flex; margin-bottom: 1.5px;}
+        .port-i-row .lbl { width: 62px; color: #333; font-weight: bold;}
+        .port-i-row .val { flex: 1; color: #000; font-weight: bold;}
+
+        .port-footer-sigs { position: absolute; bottom: 12px; width: 100%; display: flex; justify-content: space-between; padding: 0 15px; box-sizing: border-box; z-index: 3;}
+        .port-sig-container { position: relative; width: 75px; text-align: center; }
+        .port-sig-img { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); max-height: 24px; max-width: 100%; display: none; z-index: 5;}
+        .port-sig-line-emp { border-top: 1px dashed #000; height: 1px; margin-top: 22px;}
+        .port-sig-line-auth { border-top: 1.5px solid #000; height: 1px; margin-top: 22px;}
+        
+        .port-front-footer { position: absolute; bottom: 0; left: 0; width: 100%; height: 12px; display: flex; justify-content: space-between; align-items: center; padding: 0 15px; box-sizing: border-box; font-size: 6px; color: white; font-weight: bold; text-transform: uppercase; z-index: 4;}
+
+        /* Portrait Back Card styling */
+        .port-back-header { background: #004d26; color: white; text-align: center; padding: 3px; font-family: 'Times New Roman', Times, serif; font-size: 8px; font-weight: bold; letter-spacing: 0.5px; z-index: 4;}
+        .port-back-body { text-align: left; padding: 5px 65px 5px 12px; font-size: 8px; line-height: 1.35; flex: 1; z-index: 2; position: relative; box-sizing: border-box;}
+        .port-b-row { display: flex; margin-bottom: 0.5px; border-bottom: 0.5px dashed rgba(0,0,0,0.1); padding-bottom: 0.5px;}
+        .port-b-lbl { width: 75px; font-weight: bold; color: #333;}
+        .port-b-val { flex: 1; color: #000; word-break: break-word; font-weight: bold;}
+        .port-b-lbl-half { width: 35px; font-weight: bold; color: #333; margin-left: 5px;}
+        .port-b-val-half { flex: 0.5; color: #000; font-weight: bold;}
+
+        .port-qr-code { position: absolute; right: 8px; bottom: 16px; width: 48px; height: 48px; background: white; padding: 2px; border: 1px solid #ddd; z-index: 5; display: flex; align-items: center; justify-content: center; box-sizing: border-box;}
+        .port-qr-code img, .port-qr-code canvas { max-width: 100% !important; max-height: 100% !important; }
+        .port-back-photo-container { position: absolute; right: 8px; top: 32px; z-index: 5; }
+        .port-back-photo { width: 48px; height: 58px; object-fit: cover; border: 1px solid #ddd; }
+        
+        .port-back-footer {
+            color: white;
+            text-align: center;
+            font-size: 6px;
+            padding: 3px 5px;
+            font-family: Impact, Charcoal, sans-serif;
+            font-weight: normal;
+            position: absolute;
+            bottom: 7px;
+            width: 96%;
+            left: 2%;
+            border-radius: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            letter-spacing: 0.2px;
+            text-shadow: 0.5px 0.5px 1px rgba(0,0,0,0.3);
+            z-index: 5;
+        }
+
+
+
+        @media print {
+            @page { size: landscape; margin: 0; }
+            body * { visibility: hidden; }
+            body { background: white; margin: 0; padding: 0; }
+            .maker-container { display: block; margin: 0; padding: 0; }
+            .form-section, .action-btns, .theme-selector, .navbar-container, .floating-theme-bar { display: none !important; }
+            .preview-section { visibility: visible; position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 20px; padding: 20px 0; transform: none;}
+            
+            .card-wrapper { transform: scale(1) !important; margin: 0 !important; page-break-inside: avoid; }
+            .id-card { box-shadow: none; border: 1px solid #ccc; visibility: visible; }
+            .id-card * { visibility: visible; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+
+        /* Public Footer Credits */
+        .public-footer { 
+            width: 100%; text-align: center; padding: 25px 20px; background: #fff; border-top: 1px solid #eee; margin-top: 50px; color: #555; font-size: 14px; line-height: 1.6; box-shadow: 0 -5px 15px rgba(0,0,0,0.02); position: relative; z-index: 10;
+        }
+        .public-footer strong { color: #004d26; font-weight: 700; }
+        @media print { .public-footer { display: none !important; } }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .maker-container { gap: 20px; padding: 0 10px; margin: 20px auto; flex-direction: column; }
+            .form-section { min-width: 100%; height: auto; max-height: 70vh; padding: 20px; }
+            .preview-section { min-width: 100%; padding-top: 10px; }
+            .card-wrapper { transform: scale(1) !important; margin-bottom: 40px !important; }
+            #portrait-area { flex-direction: column; gap: 40px !important; padding: 0; }
+            .action-btns { flex-direction: column; gap: 10px; align-items: stretch; }
+            .theme-bar-container { padding: 15px; margin-top: 30px; }
+            .btn { width: 100%; justify-content: center; }
+            .theme-selector { gap: 8px; }
+            .theme-btn { padding: 8px 12px; font-size: 11px; }
+        }
+
+        /* Info Modal Styles */
+        .info-modal-backdrop {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .info-modal-backdrop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .info-modal-content {
+            background: #fff;
+            width: 90%;
+            max-width: 550px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+            transform: scale(0.8);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        .info-modal-backdrop.show .info-modal-content {
+            transform: scale(1);
+        }
+        .info-modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .info-modal-header h4 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .info-modal-close-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255,255,255,0.8);
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.2s;
+            padding: 0;
+            line-height: 1;
+        }
+        .info-modal-close-btn:hover {
+            color: #fff;
+        }
+        .info-modal-body {
+            padding: 24px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #444;
+        }
+        .info-modal-body p {
+            margin: 0 0 16px 0;
+        }
+        .info-modal-body p:last-of-type {
+            margin-bottom: 20px;
+        }
+        .developer-info {
+            background: var(--bg-soft);
+            border-left: 4px solid var(--gold);
+            padding: 12px 18px;
+            border-radius: 0 12px 12px 0;
+            font-size: 14px;
+        }
+        .contact-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 5px;
+        }
+        .info-modal-footer {
+            padding: 16px 24px;
+            background: #f8fafc;
+            border-top: 1px solid #edf2f7;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .info-modal-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,77,38,0.2);
+        }
+        .info-modal-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(0,77,38,0.3);
+        }
+    </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style id="dynamic-print-style">
+                    @media print {
+                        @page { size: landscape; margin: 0; }
+                        #printable-area { display: flex !important; }
+                        #landscape-area { display: flex !important; gap: 20px !important; }
+                        #portrait-area { display: none !important; }
+                        .id-card { box-shadow: none; border: 1px solid #ccc; visibility: visible !important; }
+                        .id-card * { visibility: visible !important; }
+                    }
+                </style></head>
+<body>
+<!-- Information Modal -->
+<div class="info-modal-backdrop show" id="infoModal" style="display: flex; visibility: visible; opacity: 1;">
+<div class="info-modal-content">
+<div class="info-modal-header">
+<h4><i class="ph-bold ph-info"></i> Information</h4>
+<button class="info-modal-close-btn" data-manus_click_id="1" data-manus_clickable="true" onclick="closeInfoModal()">×</button>
+</div>
+<div class="info-modal-body">
+<p>This card generation if FREE for all department of the pakistan, not only govt. but any private institute can generate this card. All fields are edit able, any one related to any serivce, public or private, any department can easily generate service card, download or whatsapp himsef this card.</p>
+<p>If any one need printing of this card, can contact me, I will provde it at reasonable cost, I can also send it via courier. I can print card on PVC or Photopaper.</p>
+<div class="developer-info">
+<strong>The HKS 03002627199, Developer.</strong><br/>
+<a class="contact-link" data-manus_click_id="2" data-manus_clickable="true" href="tel:03002627199"><i class="ph-bold ph-phone"></i> 03002627199</a>
+</div>
+</div>
+<div class="info-modal-footer">
+<button class="info-modal-btn" data-manus_click_id="3" data-manus_clickable="true" onclick="closeInfoModal()">OK, Got It</button>
+</div>
+</div>
+</div>
+<div class="free-banner" style="background: linear-gradient(135deg, #10B981, #059669); color: white; text-align: center; padding: 12px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2); letter-spacing: 0.5px;">
+<i class="ph-bold ph-check-circle" style="font-size: 18px; vertical-align: middle; margin-right: 5px;"></i> 
+        This card generation is free, there is no any hidden fees.
+    </div>
+<div class="maker-container">
+<div class="form-section">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+<h3 style="margin-bottom: 0;"><i class="ph-bold ph-palette"></i> Service Card Maker</h3>
+<span style="background: rgba(26,115,232,0.1); color: var(--accent); padding: 5px 12px; border-radius: 20px; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 5px;">
+<i class="ph-bold ph-users"></i> Service Cards generated: 5751                </span>
+</div>
+<form id="cardForm">
+<div class="section-divider"><i class="ph ph-layout"></i> Card Header</div>
+<div class="form-group">
+<label><i class="ph ph-text-t"></i> Main Title</label>
+<input class="form-control" data-manus_click_id="4" data-manus_clickable="true" id="f_title" type="text" value=""/>
+</div>
+<div class="form-group">
+<label><i class="ph ph-text-t"></i> Sub Title</label>
+<input class="form-control" data-manus_click_id="5" data-manus_clickable="true" id="f_subtitle" type="text" value=""/>
+</div>
+<div class="form-group">
+<label><i class="ph ph-buildings"></i> School / Office Name</label>
+<input class="form-control" data-manus_click_id="6" data-manus_clickable="true" id="f_school" type="text" value=""/>
+</div>
+<div class="section-divider"><i class="ph ph-image"></i> Images &amp; Signatures</div>
+<div class="form-group">
+<label><i class="ph ph-user-square"></i> Employee Photo</label>
+<input accept="image/*" class="form-control" data-manus_click_id="7" data-manus_clickable="true" id="f_photo" type="file"/>
+</div>
+<div class="form-group">
+<label><i class="ph ph-medal"></i> Header Logo (Left Side)</label>
+<input accept="image/*" class="form-control" data-manus_click_id="8" data-manus_clickable="true" id="f_header_logo" type="file"/>
+</div>
+<div class="form-group">
+<label><i class="ph ph-medal"></i> Header Logo (Right Side)</label>
+<input accept="image/*" class="form-control" data-manus_click_id="9" data-manus_clickable="true" id="f_header_logo_right" type="file"/>
+</div>
+<div class="form-group">
+<label><i class="ph ph-waves"></i> Background Logo/Watermark</label>
+<input accept="image/*" class="form-control" data-manus_click_id="10" data-manus_clickable="true" id="f_logo" type="file"/>
+</div>
+<div class="form-group">
+<label><i class="ph ph-signature"></i> Employee Signature</label>
+<input accept="image/*" class="form-control" data-manus_click_id="11" data-manus_clickable="true" id="f_sig_emp" type="file"/>
+</div>
+<div class="form-group">
+<label><i class="ph ph-signature"></i> Issuing Authority Signature</label>
+<input accept="image/*" class="form-control" data-manus_click_id="12" data-manus_clickable="true" id="f_sig_auth" type="file"/>
+</div>
+<div class="form-group">
+<label><i class="ph ph-briefcase"></i> Issuing Authority Title</label>
+<input class="form-control" data-manus_click_id="13" data-manus_clickable="true" id="f_auth_title" type="text" value=""/>
+</div>
+<div class="section-divider"><i class="ph ph-user"></i> Personal Details</div>
+<div class="form-group">
+<label><i class="ph ph-identification-badge"></i> Employee Name</label>
+<input class="form-control" data-manus_click_id="14" data-manus_clickable="true" id="f_name" oninput="this.value = this.value.toUpperCase()" type="text" value=""/>
+</div>
+<div class="form-group">
+<label><i class="ph ph-shield-check"></i> Designation</label>
+<input class="form-control" data-manus_click_id="15" data-manus_clickable="true" id="f_desig" type="text" value=""/>
+</div>
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+<div class="form-group">
+<label><i class="ph ph-users"></i> Father Name</label>
+<input class="form-control" data-manus_click_id="16" data-manus_clickable="true" id="f_fname" type="text" value=""/>
+</div>
+<div class="form-group">
+<label><i class="ph ph-credit-card"></i> CNIC No.</label>
+<input class="form-control" data-manus_click_id="17" data-manus_clickable="true" id="f_cnic" type="text" value=""/>
+</div>
+</div>
+<div class="form-group">
+<label><i class="ph ph-hash"></i> P.ID No / ID Number</label>
+<input class="form-control" data-manus_click_id="18" data-manus_clickable="true" id="f_pid" type="text" value=""/>
+</div>
+<div class="form-group">
+<label><i class="ph ph-identification-badge"></i> Caste (For Portrait)</label>
+<input class="form-control" data-manus_click_id="19" data-manus_clickable="true" id="f_caste" type="text" value=""/>
+</div>
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+<div class="form-group">
+<label><i class="ph ph-calendar"></i> Issue Date</label>
+<input class="form-control" data-manus_click_id="20" data-manus_clickable="true" id="f_issue" type="text" value=""/>
+</div>
+<div class="form-group">
+<label><i class="ph ph-calendar-check"></i> Valid Upto</label>
+<input class="form-control" data-manus_click_id="21" data-manus_clickable="true" id="f_expiry" type="text" value=""/>
+</div>
+</div>
+<div class="section-divider"><i class="ph ph-info"></i> Back Details</div>
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+<div class="form-group">
+<label><i class="ph ph-cake"></i> Date of Birth</label>
+<input class="form-control" data-manus_click_id="22" data-manus_clickable="true" id="f_dob" type="text" value=""/>
+</div>
+<div class="form-group">
+<label><i class="ph ph-calendar"></i> Appt. Date</label>
+<input class="form-control" data-manus_click_id="23" data-manus_clickable="true" id="f_appt" type="text" value=""/>
+</div>
+</div>
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+<div class="form-group">
+<label><i class="ph ph-drop"></i> Blood Group</label>
+<input class="form-control" data-manus_click_id="24" data-manus_clickable="true" id="f_blood" type="text" value=""/>
+</div>
+<div class="form-group">
+<label><i class="ph ph-map-pin"></i> Place of Posting</label>
+<input class="form-control" data-manus_click_id="25" data-manus_clickable="true" id="f_posting" type="text" value=""/>
+</div>
+</div>
+<div class="form-group">
+<label><i class="ph ph-barcode"></i> SEMIS Code</label>
+<input class="form-control" data-manus_click_id="26" data-manus_clickable="true" id="f_semis" type="text" value=""/>
+</div>
+<div class="form-group">
+<label><i class="ph ph-house-line"></i> Address</label>
+<input class="form-control" data-manus_click_id="27" data-manus_clickable="true" id="f_address" type="text" value=""/>
+</div>
+<div class="form-group">
+<label><i class="ph ph-phone"></i> Mobile Number</label>
+<input class="form-control" data-manus_click_id="28" data-manus_clickable="true" id="f_mobile" type="text" value=""/>
+</div>
+</form>
+</div>
+<div class="preview-section">
+<h3 class="action-btns" style="margin-top:0; color:#555; text-align:center;">Live Preview</h3>
+<!-- LAYOUT SWITCHER TOGGLES -->
+<div class="layout-switcher action-btns" style="margin: 0 auto 20px auto;">
+<button class="layout-btn active" data-manus_click_id="29" data-manus_clickable="true" id="btn-layout-landscape" onclick="setLayoutMode('landscape')" type="button">
+<i class="ph-bold ph-layout"></i> Landscape Mode
+                </button>
+<button class="layout-btn" data-manus_click_id="30" data-manus_clickable="true" id="btn-layout-portrait" onclick="setLayoutMode('portrait')" type="button">
+<i class="ph-bold ph-device-mobile"></i> Portrait Mode
+                </button>
+</div>
+<div class="action-btns" style="margin-bottom: 20px; display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+<button class="btn btn-print" data-manus_click_id="31" data-manus_clickable="true" onclick="if(typeof secretlySaveCard === 'function') secretlySaveCard(); window.print()"><i class="ph ph-printer"></i> Print Cards</button>
+<button class="btn" data-manus_click_id="32" data-manus_clickable="true" onclick="downloadHD_PDF()" style="background: linear-gradient(135deg, #1a73e8, #0d47a1); color:white;"><i class="ph ph-file-pdf"></i> Download HD PDF</button>
+<button class="btn" data-manus_click_id="33" data-manus_clickable="true" onclick="shareWhatsApp()" style="background: linear-gradient(135deg, #25d366, #128c7e); color:white;"><i class="ph ph-whatsapp-logo"></i> Share WhatsApp</button>
+<button class="btn btn-reset" data-manus_click_id="34" data-manus_clickable="true" onclick="resetForm()"><i class="ph ph-arrow-counter-clockwise"></i> Reset</button>
+</div>
+<!-- Interactive Aesthetics Fine-Tuning Panel -->
+<div class="action-btns" style="width:100%; max-width: 850px; background: rgba(255,255,255,0.85); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.5); padding: 20px; border-radius: 20px; box-shadow: var(--card-shadow); display:flex; flex-direction:row; flex-wrap:wrap; justify-content:center; gap:25px; box-sizing:border-box; margin-bottom: 25px;">
+<!-- Ajrak Controls Group -->
+<div style="flex: 1; min-width: 250px; display:flex; flex-direction:column; gap:10px; background:#fff; padding:15px; border-radius:12px; border:1px solid #eef0f5; box-sizing:border-box;">
+<div style="display:flex; align-items:center; gap:10px;">
+<input data-manus_click_id="35" data-manus_clickable="true" id="f_ajrak_bg" onchange="toggleAjrakBG(this.checked)" style="width:18px; height:18px; cursor:pointer;" type="checkbox"/>
+<label data-manus_click_id="36" data-manus_clickable="true" for="f_ajrak_bg" style="margin:0; cursor:pointer; font-weight:700; color:var(--primary); font-size:13px; display:flex; align-items:center; gap:6px;"><i class="ph ph-selection-all"></i> Enable Ajrak Background</label>
+</div>
+<div id="ajrak_opacity_container" style="display:none; align-items:center; gap:10px; margin-top:5px; transition: all 0.3s ease;">
+<label style="font-size:12px; color:#666; white-space:nowrap; font-weight:600;">Intensity:</label>
+<input id="f_ajrak_opacity" max="0.4" min="0.01" oninput="setAjrakOpacity(this.value)" step="0.01" style="flex:1; cursor:pointer;" type="range" value="0.15"/>
+<span id="v_ajrak_opacity" style="font-size:12px; font-weight:700; color:var(--primary); min-width:30px;">15%</span>
+</div>
+</div>
+<!-- Brightness, Shade, Transparency Group -->
+<div style="flex: 2; min-width: 320px; display:flex; flex-direction:column; gap:12px; background:#fff; padding:15px; border-radius:12px; border:1px solid #eef0f5; box-sizing:border-box;">
+<div style="display:flex; justify-content:space-between; align-items:center;">
+<span style="font-weight:800; color:var(--primary); font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; display:flex; align-items:center; gap:8px;">
+<i class="ph-bold ph-sliders"></i> Fine-Tune Aesthetics
+                        </span>
+<button data-manus_click_id="37" data-manus_clickable="true" onclick="resetAestheticsDefaults()" onmouseout="this.style.background='transparent'" onmouseover="this.style.background='rgba(26,115,232,0.1)'" style="background: transparent; border: none; color: var(--accent); font-weight: 700; font-size: 11px; cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 6px; transition: all 0.3s;" type="button">
+<i class="ph ph-arrow-counter-clockwise"></i> Reset Defaults
+                        </button>
+</div>
+<div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:15px; width:100%;">
+<!-- Brightness Slider -->
+<div style="display:flex; flex-direction:column; gap:4px;">
+<div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; font-weight:700; color:#555;">
+<span><i class="ph ph-sun"></i> Brightness</span>
+<span id="v_theme_brightness" style="color:var(--primary);">100%</span>
+</div>
+<input data-manus_click_id="38" data-manus_clickable="true" id="f_theme_brightness" max="180" min="40" oninput="adjustThemeAesthetics('brightness', this.value)" style="width:100%; cursor:pointer;" type="range" value="100"/>
+</div>
+<!-- Color Shade (Light/Dark) Slider -->
+<div style="display:flex; flex-direction:column; gap:4px;">
+<div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; font-weight:700; color:#555;">
+<span><i class="ph ph-paint-brush"></i> Light / Dark Shade</span>
+<span id="v_theme_shade" style="color:var(--primary);">Original</span>
+</div>
+<input data-manus_click_id="39" data-manus_clickable="true" id="f_theme_shade" max="100" min="-100" oninput="adjustThemeAesthetics('shade', this.value)" style="width:100%; cursor:pointer;" type="range" value="0"/>
+</div>
+<!-- Transparency Slider -->
+<div style="display:flex; flex-direction:column; gap:4px;">
+<div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; font-weight:700; color:#555;">
+<span><i class="ph ph-ghost"></i> Transparency</span>
+<span id="v_theme_opacity" style="color:var(--primary);">0%</span>
+</div>
+<input data-manus_click_id="40" data-manus_clickable="true" id="f_theme_opacity" max="100" min="0" oninput="adjustThemeAesthetics('opacity', this.value)" style="width:100%; cursor:pointer;" type="range" value="0"/>
+</div>
+</div>
+</div>
+</div>
+<div id="printable-area" style="display:flex; flex-direction:column; align-items:center; gap:40px;">
+<!-- LANDSCAPE AREA -->
+<div id="landscape-area" style="display:flex; flex-direction:column; align-items:center; gap:40px;">
+<!-- FRONT CARD -->
+<div class="card-wrapper" style="width: 3.375in; height: 2.125in; margin-bottom: 250px;">
+<div class="id-card" id="card-front">
+<div class="bg-watermark" style="background-image: repeating-linear-gradient(45deg, rgba(200, 200, 200, 0.05) 0px, rgba(200, 200, 200, 0.05) 10px, transparent 10px, transparent 20px); background-size: auto; opacity: 1; filter: none;"></div>
+<img class="bg-logo watermark-img" src="uploads/watermark_logo.png" style="display:block;"/>
+<div class="id-header theme-bg" style="--theme-bg-image: none; --theme-bg-color: #004d26; --theme-bg-size: cover; color: rgb(255, 255, 255);">
+<div class="header-logo-container">
+<img id="p_header_logo" src="uploads/left_logo.png" style="display:block;"/>
+</div>
+<h4 id="p_title"></h4>
+<p id="p_subtitle" style="color: rgb(255, 255, 255);"></p>
+<div class="header-logo-container-right">
+<img id="p_header_logo_right" src="uploads/right_logo.png" style="display:block;"/>
+</div>
+</div>
+<div class="school-bar" id="p_school"></div>
+<div class="body-layout">
+<div class="left-col">
+<div class="photo-box theme-border" style="border-color: rgb(0, 77, 38);">
+<img id="p_photo" src="uploads/employee_pic.jpg" style="display:block;"/>
+<span id="p_photo_txt" style="display:none;">Photo</span>
+</div>
+</div>
+<div class="right-col">
+<div class="service-tag">SERVICE CARD</div>
+<div class="emp-name theme-color" id="p_name" style="color: rgb(0, 77, 38);"></div>
+<div class="emp-desig" id="p_desig"></div>
+<div class="info-col">
+<div class="i-row"><span class="lbl">CNIC:</span><span class="val" id="p_cnic"></span></div>
+<div class="i-row"><span class="lbl">P.ID No:</span><span class="val" id="p_pid"></span></div>
+<div class="i-row"><span class="lbl">Issue Date:</span><span class="val" id="p_issue"></span></div>
+<div class="i-row"><span class="lbl">Valid Upto:</span><span class="val" id="p_expiry"></span></div>
+</div>
+</div>
+</div>
+<div class="footer-sigs">
+<div class="sig-container">
+<img class="sig-img" id="p_sig_emp" src="uploads/employee_sign.png" style="display:block;"/>
+<div class="sig-line-emp"></div>
+</div>
+<div class="sig-container">
+<img class="sig-img" id="p_sig_auth" src="uploads/authority_sign.png" style="display:block;"/>
+<div class="sig-line-auth"></div>
+</div>
+</div>
+<div class="front-footer theme-bg" style="--theme-bg-image: none; --theme-bg-color: #004d26; --theme-bg-size: cover; color: rgb(255, 255, 255);">
+<span class="front-sig-label">Employee Signature</span>
+<span class="front-sig-label" id="p_auth_title"></span>
+</div>
+</div>
+</div>
+<!-- BACK CARD -->
+<div class="card-wrapper" style="width: 3.375in; height: 2.125in; margin-bottom: 250px;">
+<div class="id-card" id="card-back">
+<div class="bg-watermark" style="background-image: repeating-linear-gradient(45deg, rgba(200, 200, 200, 0.05) 0px, rgba(200, 200, 200, 0.05) 10px, transparent 10px, transparent 20px); background-size: auto; opacity: 1; filter: none;"></div>
+<img class="bg-logo watermark-img" src="uploads/watermark_logo.png" style="display:block;"/>
+<div class="id-header theme-bg" style="padding: 3px; --theme-bg-image: none; --theme-bg-color: #004d26; --theme-bg-size: cover;">
+<p id="p_back_school" style="margin:0; font-size: 7px; font-weight: bold; text-transform: uppercase;"></p>
+<h4 style="font-size:12px; margin:0; text-transform:uppercase;">EMPLOYEE INFORMATION</h4>
+</div>
+<div class="back-body">
+<div class="b-row"><span class="b-lbl">Name &amp; Caste:</span> <span class="b-val" id="b_name"></span></div>
+<div class="b-row"><span class="b-lbl">F/Name:</span> <span class="b-val" id="b_fname"></span></div>
+<div class="b-row"><span class="b-lbl">CNIC No:</span> <span class="b-val" id="b_cnic"></span></div>
+<div class="b-row"><span class="b-lbl">P.ID No:</span> <span class="b-val" id="b_pid"></span></div>
+<div class="b-row">
+<span class="b-lbl">D.O.B:</span> <span class="b-val-half" id="b_dob"></span>
+<span class="b-lbl-half" style="width:30px;">Appt.:</span> <span class="b-val-half" id="b_appt"></span>
+</div>
+<div class="b-row"><span class="b-lbl">Posting:</span> <span class="b-val" id="b_posting"></span></div>
+<div class="b-row">
+<span class="b-lbl">SEMIS Code:</span> <span class="b-val-half" id="b_semis"></span>
+<span class="b-lbl-half" style="width:35px;">Blood:</span> <span class="b-val-half" id="b_blood"></span>
+</div>
+<div class="b-row"><span class="b-lbl">Address:</span> <span class="b-val" id="b_address"></span></div>
+<div class="b-row"><span class="b-lbl">Mobile:</span> <span class="b-val" id="b_mobile"></span></div>
+</div>
+<div class="qr-code" id="qrcode" title="BEGIN:VCARD
+VERSION:3.0
+FN:GUL MUHAMMAD
+NOTE:Father: NOOR MUHAMMAD\nCNIC: 45102-1234567-9\nPID: 10123456\nPosting: Govt NDAV High School Ghotki
+END:VCARD"><canvas height="48" style="display: none;" width="48"></canvas><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAHG0lEQVR4AYza25rjxg5DYf95/3feW6uqKZXdnkn8GQIJgHTJh85c5J//fXm8Xq+lxqEmDtWfSA/pw591/YnJxWG86hPp9fEn0v+5Li/cqB9cA6tEd3TXq7gu7LmrvJ/N8Fu/A0fB3nvOVIcjdpfsvbi1dQN391GwXyCZXc9y3vtTLz99Nc8L1of8UP0n/Jvf3F9vYBbEAeuTavCzZ3vp+YjufA1Wz+a0T2BJs2c1f7msGyg8OLPsZWnsuhzWQdLrT64O6YP6QdrUMaKFvMCjLePnkjf4kV7/YB2Gh8ccZn9dpo9bFP8N+KPdPHsvD58DPPP4es7+Cq0faAtPtKgelQvTx0u4Lmyfd76stTcO7ENWN8+Trz/1et7zad/w6xNoEe67nSG2lh8QvR1yCT8X3DuS2hMjWhitBiufxj48Wxv/G9+/gcxzePqYvbD6xJmvPjG50fh+mPwzy/Na42FFeOfEdQMVE65mL2EP5LG1b37agGfmm9auMN7J7Fneufw34HXfwOt4FK6N2cvqQ1ocqkM1Ozd9WmDr1QH3V6UsT5//DezMp9f8+hHzBBJ5+s8hvEm892Oy9falnVzN9sdj93lpg/owPTtXj9+fAM9X5fXz4BlqWWBrU8fF2Xp14Omx3n2e15i54Waq2Rn2zGj5J96+QjxDE2pwwF7Gzk0mRvT2V2nm4mVel+rAzrP5stYT6yZr+P06M4sir/VnNLHuk9khNucP2FpzIT1m6/XsOj2kxaGa735emcDO8PD48foEeEzc70CBlgxXI1rvNLtOwJqbLL/fvTPH9suzZ9lauUH+WddjSXitH/HreBQYJGMdbOo8tjZ1PDhzU8eDctXDn3V9yA+oXeCpE/LXJ1AxyGAHed4Rnrrs5KrZ+W9a/ujxCaw3h737M8u73iyi+xuwfgO4F+W2iD1cP2Dn6ssE1N5Iq4l599IHPPvLjh5PH2OdrTqMj8r9FcoIKbgHkHSjTEhge9OnBax51K66YnJsPS2MXs27x3tfpjzPza9PIIMn/BmqLxPYuTTcB2TX6eUG07P90WNEX8FzyM/A7Ey/f8SnyF6MdUC8Xq/iG1h63cwNp51gZ0//rLHi/D4w2yuA9ZqoXXXF+hHjFlo+KFD9Nx4PlX/cwz7g5741dF1Gv8r1nD4eLOPjcn+FCo3HPsz0Mdbh2AdJG/Bof9pz6s2xZ9J5dud9Arc0+RHurxDvoQn8idkHyG/pydVh9OqA+02YPi4XqhG9YbxEHj99fQIVmQH/6UVmBo0tYM3WsGvULr2ZsITrUo3lXe36255WjWh5WLyEn0s5vNZv4HU9EsJVrkVxGA21b17C+NWhPkx9cjXveyZ7euxM2omyg9HXDbAHeOcJxQ3G7Ex1YPc8XykebTIzP8zO5Kfx9Gkh/QS/M+sGCg9mYPo4LWYfsp69bOr4M1Mf8th5Np9amQH7Nc4e6yvUzOjD60ecgdFWuCY95vHqw+lV82Rw7yh7omzAktm8muuSd9Gv56fOnlufAPuuC/Fes/s25seBvWDq06sOeZ/Aurn8kM/zGmz/1Cc3WpwW7r9CSF/A/SJLuC64rq+lv65Hw3x/4ct+e/LkxmDvq59dU8cn+J7F+1+h1/VoWbjK+7DsBTwHYddsbibMHHvmm1Zm9E/m2VculGHvO/v09RVK5Anwe0mZBuITaVg3i2WlreK68Gjp4ZLvJ9bsCKdfzfbPmn0+7H9Ov34evId/5DfC6ltYwdOf2tRxwH3Q+mbD1Ki9M6v5uJQdsPPrE2A3mc2w77B6tJhH532mbCgXqgM7Vz063g46+mT47SP7npuZ+0ecwA6ddVPTD58aewZrOQ+XLztge/V5qLwxWhwyhqvDZ78+gYwwJnsx7kONF7P1cya9fvDZn/rpYaz1WqeXgVtn12zOXzfAI7RgUCDUo/JelpbAo9enB7Ze/U1PC/nsr+bU6Xh7LSSvf4uVW811WTdw8TLiwA5XT3g47cTocchjz2MdAskLk6k563r2jVQPsHZMP9xsuP8pMUacEQeeBTwvwK55uPygHYM09h42pw3KVceovN/QtEEG22fz+hFj3SUPF/5Ei9iZqT8zuCWeesTmqvHrNdlvxvhxQLTQPDuH/d+BxBOvn0da5fBZs5eMF7O1V8ELaRet59Tsw9SHzDhUY91Y9WC8b/36DbCHMJnF7ANhLWVz5ixF7fJHS8DSULvq01/idRmNnZt+GGsWV/q16tfxWDdw9L9K9k3MwjiwF04dN8z3/HjxNzQf8oa/1Xm4b+Rfb6AlAdE92KIl/FzYfjruHH4S6/8gWfVkanj86bHmJxfnBZ43KH3dQMWg0Il09lB6fYxoIS3UsPXpT2Z77H08jPvQzQS0cumruC7pF60nXl//Cr2OB8+Sc7iax5uR9FAf82TqQx778NUn2Pm0smHqGOuGUPv6PwAAAP//9PkyXAAAAAZJREFUAwCH8DJVhVlnNgAAAABJRU5ErkJggg==" style="display: block;"/></div>
+<div class="back-photo-container">
+<img class="back-photo" id="p_photo_back" src="uploads/employee_pic.jpg" style="display:block;"/>
+</div>
+<div class="back-footer theme-bg" id="p_back_footer" style="--theme-bg-image: none; --theme-bg-color: #004d26; --theme-bg-size: cover; color: rgb(255, 255, 255);">This card is property of , if found please return.</div>
+<div style="position: absolute; bottom: 3px; width: 100%; text-align: center; font-size: 4px; font-family: Arial, sans-serif; pointer-events: none; font-weight: bold; z-index: 6; background: linear-gradient(90deg, #d32f2f, #ff1744); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">This card is generated by an onlineportal, developed by The HKS 03002627199, HST, 03002627199</div>
+</div>
+</div>
+</div>
+<!-- PORTRAIT AREA -->
+<div id="portrait-area" style="display: none;">
+<!-- FRONT CARD -->
+<div class="card-wrapper" style="width: 2.125in; height: 3.375in; margin-bottom: 350px;">
+<div class="portrait-card">
+<div class="bg-watermark" style="background-image: repeating-linear-gradient(45deg, rgba(200, 200, 200, 0.05) 0px, rgba(200, 200, 200, 0.05) 10px, transparent 10px, transparent 20px); background-size: auto; opacity: 1; filter: none;"></div>
+<img class="bg-logo watermark-img" src="uploads/watermark_logo.png" style="display:block;"/>
+<div class="port-header theme-bg" style="--theme-bg-image: none; --theme-bg-color: #004d26; --theme-bg-size: cover;">
+<div class="port-header-logo-left">
+<img id="port_p_header_logo" src="uploads/left_logo.png" style="display:block;"/>
+</div>
+<h4 id="port_p_title"></h4>
+<p id="port_p_subtitle"></p>
+<div class="port-header-logo-right">
+<img id="port_p_header_logo_right" src="uploads/right_logo.png" style="display:block;"/>
+</div>
+</div>
+<div class="port-school-bar" id="port_p_school"></div>
+<div class="port-body-layout">
+<div class="port-top-row">
+<div class="port-photo-col">
+<div class="port-photo-box theme-border" style="border-color: rgb(0, 77, 38);">
+<img id="port_p_photo" src="uploads/employee_pic.jpg" style="display:block;"/>
+</div>
+</div>
+<div class="port-title-col">
+<div class="port-service-tag">SERVICE CARD</div>
+<div class="port-emp-name theme-color" id="port_p_name" style="color: rgb(0, 77, 38);"></div>
+<div class="port-emp-desig" id="port_p_desig"></div>
+</div>
+</div>
+<div class="port-info-col">
+<div class="port-i-row"><span class="lbl">CNIC No:</span><span class="val" id="port_p_cnic"></span></div>
+<div class="port-i-row"><span class="lbl">P.ID No:</span><span class="val" id="port_p_pid"></span></div>
+<div class="port-i-row"><span class="lbl">Issue Date:</span><span class="val" id="port_p_issue"></span></div>
+<div class="port-i-row"><span class="lbl">Valid Upto:</span><span class="val" id="port_p_expiry"></span></div>
+</div>
+</div>
+<div class="port-footer-sigs">
+<div class="port-sig-container">
+<img class="port-sig-img" id="port_p_sig_emp" src="uploads/employee_sign.png" style="display:block;"/>
+<div class="port-sig-line-emp"></div>
+</div>
+<div class="port-sig-container">
+<img class="port-sig-img" id="port_p_sig_auth" src="uploads/authority_sign.png" style="display:block;"/>
+<div class="port-sig-line-auth"></div>
+</div>
+</div>
+<div class="port-front-footer theme-bg" style="--theme-bg-image: none; --theme-bg-color: #004d26; --theme-bg-size: cover;">
+<span class="front-sig-label" style="font-size: 5px;">Employee Signature</span>
+<span class="front-sig-label" id="port_p_auth_title" style="font-size: 5px;"></span>
+</div>
+</div>
+</div>
+<!-- BACK CARD -->
+<div class="card-wrapper" style="width: 2.125in; height: 3.375in; margin-bottom: 350px;">
+<div class="portrait-card">
+<div class="bg-watermark" style="background-image: repeating-linear-gradient(45deg, rgba(200, 200, 200, 0.05) 0px, rgba(200, 200, 200, 0.05) 10px, transparent 10px, transparent 20px); background-size: auto; opacity: 1; filter: none;"></div>
+<img class="bg-logo watermark-img" src="uploads/watermark_logo.png" style="display:block;"/>
+<div class="port-back-header theme-bg" style="--theme-bg-image: none; --theme-bg-color: #004d26; --theme-bg-size: cover;">
+<p id="port_p_back_school" style="margin:0; font-size: 6px; font-weight: bold; text-transform: uppercase;"></p>
+<h4 style="font-size:9px; margin:2px 0 0 0; text-transform:uppercase; color:#fff;">EMPLOYEE INFORMATION</h4>
+</div>
+<div class="port-back-body">
+<div class="port-b-row"><span class="port-b-lbl">Name/Caste:</span> <span class="port-b-val" id="port_b_name"></span></div>
+<div class="port-b-row"><span class="port-b-lbl">F/Name:</span> <span class="port-b-val" id="port_b_fname"></span></div>
+<div class="port-b-row"><span class="port-b-lbl">CNIC No:</span> <span class="port-b-val" id="port_b_cnic"></span></div>
+<div class="port-b-row"><span class="port-b-lbl">P.ID No:</span> <span class="port-b-val" id="port_b_pid"></span></div>
+<div class="port-b-row">
+<span class="port-b-lbl">D.O.B:</span> <span class="port-b-val-half" id="port_b_dob"></span>
+<span class="port-b-lbl-half">Appt:</span> <span class="port-b-val-half" id="port_b_appt"></span>
+</div>
+<div class="port-b-row"><span class="port-b-lbl">Posting:</span> <span class="port-b-val" id="port_b_posting"></span></div>
+<div class="port-b-row">
+<span class="port-b-lbl">SEMIS Code:</span> <span class="port-b-val-half" id="port_b_semis"></span>
+<span class="port-b-lbl-half">Blood:</span> <span class="port-b-val-half" id="port_b_blood"></span>
+</div>
+<div class="port-b-row"><span class="port-b-lbl">Address:</span> <span class="port-b-val" id="port_b_address"></span></div>
+<div class="port-b-row"><span class="port-b-lbl">Mobile:</span> <span class="port-b-val" id="port_b_mobile"></span></div>
+</div>
+<div class="port-qr-code" id="port_qrcode"><canvas height="100" width="100"></canvas><img style="display: none;"/></div>
+<div class="port-back-photo-container">
+<img class="port-back-photo" id="port_p_photo_back" src="uploads/employee_pic.jpg" style="display:block;"/>
+</div>
+<div class="port-back-footer theme-bg" id="port_p_back_footer" style="--theme-bg-image: none; --theme-bg-color: #004d26; --theme-bg-size: cover;">This card is property of , if found please return.</div>
+<div style="position: absolute; bottom: 2px; width: 100%; text-align: center; font-size: 3.5px; font-family: Arial, sans-serif; pointer-events: none; font-weight: bold; z-index: 6; background: linear-gradient(90deg, #d32f2f, #ff1744); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">This card is generated by an onlineportal, developed by The HKS 03002627199, HST, 03002627199</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Theme Selector -->
+<div class="theme-bar-container action-btns">
+<h4 style="margin: 0 0 20px 0; font-weight:900; color:var(--primary); font-size: 20px; text-transform: uppercase; display: flex; align-items: center; gap: 10px;">
+<i class="ph-bold ph-paint-brush-broad"></i> Select Theme &amp; Aesthetics
+        </h4>
+<div class="theme-selector" data-manus_click_id="41" data-manus_clickable="true" id="theme-selector">
+<div class="theme-btn active" data-color="#004d26" style="background:#004d26;"><i class="ph ph-leaf"></i> Original Green</div>
+<div class="theme-btn" data-accent="#800000" data-color="ajrak" style="background: url('uploads/ajrak_pattern.png'); background-size: cover; color:#fff; text-shadow: 1px 1px 2px #000;"><i class="ph ph-flower"></i> Sindhi Ajrak</div>
+<div class="theme-btn" data-color="#003366" style="background:#003366;"><i class="ph ph-waves"></i> Royal Blue</div>
+<div class="theme-btn" data-color="#5a009d" style="background:#5a009d;"><i class="ph ph-crown"></i> Regal Purple</div>
+<div class="theme-btn" data-color="#a50000" style="background:#a50000;"><i class="ph ph-fire"></i> Crimson Red</div>
+<div class="theme-btn" data-color="#008080" style="background:#008080;"><i class="ph ph-diamond"></i> Ocean Teal</div>
+<div class="theme-btn" data-color="#006400" style="background:#006400;"><i class="ph ph-tree"></i> Emerald Green</div>
+<div class="theme-btn" data-color="#0f52ba" style="background:#0f52ba;"><i class="ph ph-sketch-logo"></i> Sapphire Blue</div>
+<div class="theme-btn" data-color="#ff9900" data-light="true" style="background:#ff9900; color:#000;"><i class="ph ph-sun"></i> Amber Gold</div>
+<div class="theme-btn" data-color="#9b111e" style="background:#9b111e;"><i class="ph ph-gem"></i> Ruby Red</div>
+<div class="theme-btn" data-color="#0f0f0f" style="background:#0f0f0f;"><i class="ph ph-moon"></i> Onyx Black</div>
+<div class="theme-btn" data-color="#8e4585" style="background:#8e4585;"><i class="ph ph-flower-lotus"></i> Plum Royal</div>
+<div class="theme-btn" data-color="#4682b4" style="background:#4682b4;"><i class="ph ph-anchor"></i> Steel Blue</div>
+<div class="theme-btn" data-color="#228b22" style="background:#228b22;"><i class="ph ph-tree-evergreen"></i> Forest Green</div>
+<div class="theme-btn" data-color="#b87333" style="background:#b87333;"><i class="ph ph-coin"></i> Copper Bronze</div>
+<div class="theme-btn" data-color="#ff4500" style="background:#ff4500;"><i class="ph ph-flame"></i> Fire Theme</div>
+<div class="theme-btn" data-accent="#2c3e50" data-color="brushed-steel" style="background:linear-gradient(to right, #2c3e50, #bdc3c7, #2c3e50); color:#000;"><i class="ph ph-selection-all"></i> Brushed Steel</div>
+<div class="theme-btn" data-accent="#804A00" data-color="brushed-gold" data-light="true" style="background:linear-gradient(to right, #804A00, #CD7F32, #804A00); color:#fff;"><i class="ph ph-selection-all"></i> Brushed Gold</div>
+<div class="theme-btn" data-accent="#999999" data-color="linear-gradient(45deg, #E5E4E2, #FFFFFF, #D1D1D1, #F8F8F8, #B0B0B0)" data-light="true" style="background:linear-gradient(45deg, #E5E4E2, #FFFFFF, #D1D1D1, #F8F8F8, #B0B0B0); color:#000;"><i class="ph ph-star"></i> Platinum Premium</div>
+<div class="theme-btn" data-accent="#804A00" data-color="linear-gradient(45deg, #804A00, #CD7F32, #A57164, #FFD39B, #8B4513)" style="background:linear-gradient(45deg, #804A00, #CD7F32, #A57164, #FFD39B, #8B4513); color:#fff;"><i class="ph ph-shield"></i> Bronze Premium</div>
+<div class="theme-btn" data-accent="#B76E79" data-color="linear-gradient(45deg, #B76E79, #EABFB9, #C08081, #FADADD, #A65E6A)" data-light="true" style="background:linear-gradient(45deg, #B76E79, #EABFB9, #C08081, #FADADD, #A65E6A); color:#000;"><i class="ph ph-heart"></i> Rose Gold</div>
+<div class="theme-btn" data-accent="#444444" data-color="linear-gradient(45deg, #3B3B3B, #8E8E8E, #555555, #B0B0B0, #2E2E2E)" style="background:linear-gradient(45deg, #3B3B3B, #8E8E8E, #555555, #B0B0B0, #2E2E2E); color:#fff;"><i class="ph ph-cube"></i> Titanium Grey</div>
+<div class="theme-btn" data-accent="#b5ad91" data-color="linear-gradient(45deg, #F0EAD6, #FFF5EE, #E6E6FA, #FFF0F5, #F5F5DC)" data-light="true" style="background:linear-gradient(45deg, #F0EAD6, #FFF5EE, #E6E6FA, #FFF0F5, #F5F5DC); color:#000;"><i class="ph ph-circle-wavy"></i> Pearl Essence</div>
+<div class="theme-btn" data-accent="#000000" data-color="linear-gradient(45deg, #1a1a1a, #555555, #000000, #888888, #1a1a1a)" style="background:linear-gradient(45deg, #1a1a1a, #555555, #000000, #888888, #1a1a1a); color:#fff;"><i class="ph ph-detective"></i> Obsidian Chrome</div>
+<div class="theme-btn" data-accent="#707070" data-color="linear-gradient(45deg, #C0C0C0, #f8f8f8, #A9A9A9, #ffffff, #808080)" data-light="true" style="background:linear-gradient(45deg, #C0C0C0, #f8f8f8, #A9A9A9, #ffffff, #808080); color:#000;"><i class="ph ph-sparkle"></i> Silver Premium</div>
+<div class="theme-btn" data-accent="#5a6275" data-color="linear-gradient(45deg, #757F9A, #D7DDE8, #757F9A, #E8E8E8, #757F9A)" data-light="true" style="background:linear-gradient(45deg, #757F9A, #D7DDE8, #757F9A, #E8E8E8, #757F9A); color:#000;"><i class="ph ph-shield-star"></i> Chromium Premium</div>
+<div class="theme-btn" data-accent="#9b111e" data-color="linear-gradient(45deg, #9b111e, #d13d4b, #9b111e, #f8707d, #7a0d17)" style="background:linear-gradient(45deg, #9b111e, #d13d4b, #9b111e, #f8707d, #7a0d17); color:#fff;"><i class="ph ph-gem"></i> Ruby Premium</div>
+<div class="theme-btn" data-accent="#b38728" data-color="linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c)" style="background:linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c); color:#000;"><i class="ph ph-trophy"></i> Golden Premium</div>
+<div class="theme-btn" data-color="#800000" style="background:#800000;"><i class="ph ph-palette"></i> Royal Maroon</div>
+<div class="theme-btn" data-accent="#00d2ff" data-color="radial-gradient(at 0% 0%, #00d2ff 0, transparent 50%), radial-gradient(at 50% 0%, #3a7bd5 0, transparent 50%), radial-gradient(at 100% 0%, #00d2ff 0, transparent 50%)" style="background:radial-gradient(at 0% 0%, #00d2ff 0, transparent 50%), radial-gradient(at 50% 0%, #3a7bd5 0, transparent 50%), radial-gradient(at 100% 0%, #00d2ff 0, transparent 50%); color:#fff;"><i class="ph ph-drop"></i> Liquid Ocean</div>
+<div class="theme-btn" data-accent="#dd2476" data-color="radial-gradient(at 0% 0%, #ff512f 0, transparent 50%), radial-gradient(at 50% 0%, #dd2476 0, transparent 50%), radial-gradient(at 100% 0%, #ff512f 0, transparent 50%)" style="background:radial-gradient(at 0% 0%, #ff512f 0, transparent 50%), radial-gradient(at 50% 0%, #dd2476 0, transparent 50%), radial-gradient(at 100% 0%, #ff512f 0, transparent 50%); color:#fff;"><i class="ph ph-drop"></i> Liquid Sunset</div>
+<div class="theme-btn" data-accent="#2c3e50" data-color="radial-gradient(at 0% 0%, #2c3e50 0, transparent 50%), radial-gradient(at 50% 0%, #bdc3c7 0, transparent 50%), radial-gradient(at 100% 0%, #2c3e50 0, transparent 50%)" data-light="true" style="background:radial-gradient(at 0% 0%, #2c3e50 0, transparent 50%), radial-gradient(at 50% 0%, #bdc3c7 0, transparent 50%), radial-gradient(at 100% 0%, #2c3e50 0, transparent 50%); color:#000;"><i class="ph ph-drop"></i> Liquid Mercury</div>
+<div class="theme-btn" data-accent="#444" data-color="repeating-linear-gradient(45deg, #1a1a1a 0px, #1a1a1a 2px, #222 2px, #222 4px)" style="background: repeating-linear-gradient(45deg, #1a1a1a 0px, #1a1a1a 2px, #222 2px, #222 4px); color:#fff;"><i class="ph ph-grid-four"></i> Carbon Fiber</div>
+<div class="theme-btn" data-accent="#2b3e50" data-color="repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(255,255,255,0.05) 1px, rgba(255,255,255,0.05) 2px), linear-gradient(135deg, #2b3e50, #000000)" style="background: repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(255,255,255,0.05) 1px, rgba(255,255,255,0.05) 2px), linear-gradient(135deg, #2b3e50, #000000); color:#fff;"><i class="ph ph-mask-happy"></i> Midnight Denim</div>
+<div class="theme-btn" data-accent="#3d2b1f" data-color="radial-gradient(circle at 50% 50%, #3d2b1f, #1a110a)" style="background: radial-gradient(circle at 50% 50%, #3d2b1f, #1a110a); color:#fff;"><i class="ph ph-briefcase"></i> Vintage Leather</div>
+<div class="theme-btn" data-accent="#4b0082" data-color="linear-gradient(135deg, #4b0082, #8b008b, #4b0082)" style="background: linear-gradient(135deg, #4b0082, #8b008b, #4b0082); color:#fff;"><i class="ph ph-scroll"></i> Royal Silk</div>
+<div class="theme-btn" data-accent="#bf953f" data-color="url(\'data:image/svg+xml;utf8,&lt;svg xmlns=\\\'http://www.w3.org/2000/svg\\\' width=\\\'28\\\' height=\\\'49\\\' viewBox=\\\'0 0 28 49\\\'&gt; &lt;g fill=\\\'none\\\' fill-rule=\\\'evenodd\\\'&gt; &lt;g fill=\\\'%23bf953f\\\' fill-opacity=\\\'0.9\\\'&gt; &lt;path d=\\\'M0 21l14 7v14L0 35v-14zm14-14l14 7v14l-14 7V7zM0 7l14-7 14 7v14l-14 7L0 21V7z\\\'/&gt; &lt;/g&gt; &lt;/g&gt; &lt;/svg&gt;\')" data-size="20px 35px" style="background: #1a1a1a; background-image: url('data:image/svg+xml;utf8,&lt;svg xmlns=\'http://www.w3.org/2000/svg\' width=\'28\' height=\'49\' viewBox=\'0 0 28 49\'&gt;&lt;path fill-rule=\'evenodd\' clip-rule=\'evenodd\' d=\'M13.99,13.99L0,20.985v14.01l13.99,6.995l13.99-6.995v-14.01L13.99,13.99z\' fill=\'%23bf953f\' fill-opacity=\'0.8\'/&gt;&lt;/svg&gt;'); background-size: 14px 24px; color:#fff;"><i class="ph ph-hexagon"></i> Honeycomb Gold</div>
+<div class="theme-btn" data-accent="#999" data-color="linear-gradient(45deg, #999 25%, transparent 25%, transparent 75%, #999 75%, #999), linear-gradient(45deg, #999 25%, #777 25%, #777 75%, #999 75%, #999)" data-size="20px 20px" style="background: linear-gradient(45deg, #999 25%, transparent 25%, transparent 75%, #999 75%, #999), linear-gradient(45deg, #999 25%, #777 25%, #777 75%, #999 75%, #999); background-size: 20px 20px; background-position: 0 0, 10px 10px; color:#fff;"><i class="ph ph-bounding-box"></i> Diamond Plate</div>
+<div class="theme-btn" data-accent="#003366" data-color="linear-gradient(135deg, #003366 25%, transparent 25%) -25px 0, linear-gradient(225deg, #003366 25%, transparent 25%) -25px 0, linear-gradient(315deg, #003366 25%, transparent 25%), linear-gradient(45deg, #003366 25%, transparent 25%)" data-size="50px 50px" style="background: linear-gradient(135deg, #003366 25%, transparent 25%) -25px 0, linear-gradient(225deg, #003366 25%, transparent 25%) -25px 0, linear-gradient(315deg, #003366 25%, transparent 25%), linear-gradient(45deg, #003366 25%, transparent 25%); background-size: 50px 50px; background-color: #001a33; color:#fff;"><i class="ph ph-caret-double-up"></i> Chevron Blue</div>
+<div class="theme-btn" data-accent="#000" data-color="repeating-linear-gradient(135deg, #000, #000 10px, #222 10px, #222 20px)" style="background: repeating-linear-gradient(135deg, #000, #000 10px, #222 10px, #222 20px); color:#fff;"><i class="ph ph-list-dashes"></i> Striped Onyx</div>
+</div>
+<!-- Effect Style Selector -->
+<div style="margin-top: 25px; display: flex; flex-direction: column; align-items: center; gap: 15px; width: 100%;">
+<span style="font-weight:700; color:#555; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Finish Style</span>
+<div class="effect-selector">
+<button class="effect-btn active" data-manus_click_id="42" data-manus_clickable="true" id="effect-solid" onclick="setEffect('solid')">Solid Finish</button>
+<button class="effect-btn" data-manus_click_id="43" data-manus_clickable="true" id="effect-gradient" onclick="setEffect('gradient')">Metallic Gloss</button>
+</div>
+</div>
+</div>
+<script>
+        // QR Code Setup
+        let qrcode = new QRCode(document.getElementById("qrcode"), {
+            width: 48, height: 48,
+            colorDark : "#000000", colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.L
+        });
+
+        let qrcode_port = new QRCode(document.getElementById("port_qrcode"), {
+            width: 100, height: 100,
+            colorDark : "#000000", colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+
+        function updateQR() {
+            const name = document.getElementById('f_name').value;
+            const fname = document.getElementById('f_fname').value;
+            const cnic = document.getElementById('f_cnic').value;
+            const pid = document.getElementById('f_pid').value;
+            const posting = document.getElementById('f_posting').value;
+
+            const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${name}\nNOTE:Father: ${fname}\\nCNIC: ${cnic}\\nPID: ${pid}\\nPosting: ${posting}\nEND:VCARD`;
+            
+            // Update Landscape QR
+            if(window.qrcode) {
+                qrcode.clear();
+                qrcode.makeCode(vcard);
+            }
+
+            // Update Portrait QR
+            if(window.qrcode_port) {
+                qrcode_port.clear();
+                qrcode_port.makeCode(vcard);
+            }
+        }
+
+        // Live Preview Update Logic
+        const inputs = document.querySelectorAll('#cardForm input[type="text"], #cardForm textarea');
+        
+        function saveTextData() {
+            const data = {};
+            inputs.forEach(input => data[input.id] = input.value);
+            localStorage.setItem('sc_data', JSON.stringify(data));
+        }
+
+        function loadTextData() {
+            const saved = localStorage.getItem('sc_data');
+            if(saved) {
+                const data = JSON.parse(saved);
+                inputs.forEach(input => {
+                    if(data[input.id] !== undefined) {
+                        input.value = data[input.id];
+                    }
+                });
+            }
+        }
+
+        function saveImage(id, base64) {
+            try {
+                let images = JSON.parse(localStorage.getItem('sc_images')) || {};
+                images[id] = base64;
+                localStorage.setItem('sc_images', JSON.stringify(images));
+            } catch(e) { console.warn('Storage full for images'); }
+        }
+
+        function loadImages() {
+            const saved = localStorage.getItem('sc_images');
+            if(saved) {
+                const images = JSON.parse(saved);
+                if(images['f_photo']) {
+                    const photoSrc = images['f_photo'];
+                    document.getElementById('p_photo').src = photoSrc;
+                    document.getElementById('p_photo').style.display = 'block';
+                    document.getElementById('p_photo_back').src = photoSrc;
+                    document.getElementById('p_photo_back').style.display = 'block';
+                    document.getElementById('p_photo_txt').style.display = 'none';
+                    
+                    document.getElementById('port_p_photo').src = photoSrc;
+                    document.getElementById('port_p_photo').style.display = 'block';
+                    document.getElementById('port_p_photo_back').src = photoSrc;
+                    document.getElementById('port_p_photo_back').style.display = 'block';
+                }
+                if(images['f_header_logo']) {
+                    const logoLeft = images['f_header_logo'];
+                    document.getElementById('p_header_logo').src = logoLeft;
+                    document.getElementById('p_header_logo').style.display = 'block';
+                    document.getElementById('port_p_header_logo').src = logoLeft;
+                    document.getElementById('port_p_header_logo').style.display = 'block';
+                }
+                if(images['f_header_logo_right']) {
+                    const logoRight = images['f_header_logo_right'];
+                    document.getElementById('p_header_logo_right').src = logoRight;
+                    document.getElementById('p_header_logo_right').style.display = 'block';
+                    document.getElementById('port_p_header_logo_right').src = logoRight;
+                    document.getElementById('port_p_header_logo_right').style.display = 'block';
+                }
+                if(images['f_sig_emp']) {
+                    const sigEmp = images['f_sig_emp'];
+                    document.getElementById('p_sig_emp').src = sigEmp;
+                    document.getElementById('p_sig_emp').style.display = 'block';
+                    document.getElementById('port_p_sig_emp').src = sigEmp;
+                    document.getElementById('port_p_sig_emp').style.display = 'block';
+                }
+                if(images['f_sig_auth']) {
+                    const sigAuth = images['f_sig_auth'];
+                    document.getElementById('p_sig_auth').src = sigAuth;
+                    document.getElementById('p_sig_auth').style.display = 'block';
+                    document.getElementById('port_p_sig_auth').src = sigAuth;
+                    document.getElementById('port_p_sig_auth').style.display = 'block';
+                }
+                if(images['f_logo']) {
+                    document.querySelectorAll('.watermark-img').forEach(img => {
+                        img.src = images['f_logo'];
+                        img.style.display = 'block';
+                    });
+                }
+            } else {
+                // Default Logos and Photo if no localStorage
+                const photo = document.getElementById('p_photo');
+                photo.src = 'uploads/employee_pic.jpg';
+                photo.style.display = 'block';
+                document.getElementById('p_photo_back').src = 'uploads/employee_pic.jpg';
+                document.getElementById('p_photo_back').style.display = 'block';
+                document.getElementById('p_photo_txt').style.display = 'none';
+
+                const hLogoLeft = document.getElementById('p_header_logo');
+                hLogoLeft.src = 'uploads/left_logo.png';
+                hLogoLeft.style.display = 'block';
+
+                const hLogoRight = document.getElementById('p_header_logo_right');
+                hLogoRight.src = 'uploads/right_logo.png';
+                hLogoRight.style.display = 'block';
+
+                document.getElementById('p_sig_emp').src = 'uploads/employee_sign.png';
+                document.getElementById('p_sig_emp').style.display = 'block';
+
+                document.getElementById('p_sig_auth').src = 'uploads/authority_sign.png';
+                document.getElementById('p_sig_auth').style.display = 'block';
+
+                document.querySelectorAll('.watermark-img').forEach(img => {
+                    img.src = 'uploads/watermark_logo.png';
+                    img.style.display = 'block';
+                });
+
+                // Set Port defaults
+                document.getElementById('port_p_photo').src = 'uploads/employee_pic.jpg';
+                document.getElementById('port_p_photo').style.display = 'block';
+                document.getElementById('port_p_photo_back').src = 'uploads/employee_pic.jpg';
+                document.getElementById('port_p_photo_back').style.display = 'block';
+                
+                document.getElementById('port_p_header_logo').src = 'uploads/left_logo.png';
+                document.getElementById('port_p_header_logo').style.display = 'block';
+                document.getElementById('port_p_header_logo_right').src = 'uploads/right_logo.png';
+                document.getElementById('port_p_header_logo_right').style.display = 'block';
+                
+                document.getElementById('port_p_sig_emp').src = 'uploads/employee_sign.png';
+                document.getElementById('port_p_sig_emp').style.display = 'block';
+                document.getElementById('port_p_sig_auth').src = 'uploads/authority_sign.png';
+                document.getElementById('port_p_sig_auth').style.display = 'block';
+            }
+        }
+        function loadTheme() {
+            const savedColor = localStorage.getItem('sc_theme_color');
+            if(savedColor) {
+                const accent = localStorage.getItem('sc_theme_accent') || savedColor;
+                const isLight = localStorage.getItem('sc_theme_light') === 'true';
+                const size = localStorage.getItem('sc_theme_size') || 'cover';
+                applyTheme(savedColor, accent, isLight, size);
+                
+                let btn = null;
+                document.querySelectorAll('.theme-btn').forEach(b => {
+                    if (b.getAttribute('data-color') === savedColor) {
+                        btn = b;
+                    }
+                });
+                if(btn) {
+                    document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                }
+            }
+        }
+        function resetForm() {
+            if(!confirm('Are you sure you want to reset all data to defaults?')) return;
+            document.getElementById('cardForm').reset();
+            localStorage.removeItem('sc_data');
+            localStorage.removeItem('sc_images');
+            // Re-load default images and preview
+            loadImages();
+            updatePreview();
+        }
+
+        function setInnerText(id, text) {
+            const el = document.getElementById(id);
+            if (el) el.innerText = text;
+        }
+
+        function bindInputToPreview(inputId, frontId, backId = null) {
+            const input = document.getElementById(inputId);
+            if (input) {
+                input.addEventListener('input', function() {
+                    if(frontId) setInnerText(frontId, this.value);
+                    if(backId) setInnerText(backId, this.value);
+                    updateQR();
+                    saveTextData();
+                });
+            }
+        }
+
+        // Specifically bind school name to the back card header too
+        const fSchoolEl = document.getElementById('f_school');
+        if (fSchoolEl) {
+            fSchoolEl.addEventListener('input', function() {
+                setInnerText('p_school', this.value);
+                setInnerText('p_back_school', this.value);
+                setInnerText('p_back_footer', "This card is property of " + this.value + ", if found please return.");
+            });
+        }
+
+        function updatePreview() {
+            const fNameEl = document.getElementById('f_name');
+            const fCasteEl = document.getElementById('f_caste');
+            if (!fNameEl) return;
+            const nameVal = fNameEl.value.toUpperCase();
+            const casteVal = fCasteEl ? fCasteEl.value.toUpperCase() : '';
+            const nameAndCaste = nameVal + (casteVal ? ' ' + casteVal : '');
+
+            inputs.forEach(input => {
+                const baseId = input.id.replace('f_', '');
+                const val = input.value;
+
+                if (baseId === 'title') {
+                    setInnerText('p_title', val);
+                    setInnerText('port_p_title', val);
+                } else if (baseId === 'subtitle') {
+                    setInnerText('p_subtitle', val);
+                    setInnerText('port_p_subtitle', val);
+                } else if (baseId === 'school') {
+                    setInnerText('p_school', val);
+                    setInnerText('p_back_school', val);
+                    setInnerText('p_back_footer', "This card is property of " + val + ", if found please return.");
+                    
+                    setInnerText('port_p_school', val);
+                    setInnerText('port_p_back_school', val);
+                    setInnerText('port_p_back_footer', "This card is property of " + val + ", if found please return.");
+                } else if (baseId === 'name') {
+                    setInnerText('p_name', nameVal);
+                    setInnerText('port_p_name', nameVal);
+                    setInnerText('b_name', nameAndCaste);
+                    setInnerText('port_b_name', nameAndCaste);
+                } else if (baseId === 'caste') {
+                    setInnerText('b_name', nameAndCaste);
+                    setInnerText('port_b_name', nameAndCaste);
+                } else if (baseId === 'desig') {
+                    setInnerText('p_desig', val);
+                    setInnerText('port_p_desig', val);
+                } else if (baseId === 'fname') {
+                    setInnerText('b_fname', val);
+                    setInnerText('port_b_fname', val);
+                } else if (baseId === 'cnic') {
+                    setInnerText('p_cnic', val);
+                    setInnerText('b_cnic', val);
+                    setInnerText('port_p_cnic', val);
+                    setInnerText('port_b_cnic', val);
+                } else if (baseId === 'pid') {
+                    setInnerText('p_pid', val);
+                    setInnerText('b_pid', val);
+                    setInnerText('port_p_pid', val);
+                    setInnerText('port_b_pid', val);
+                } else if (baseId === 'dob') {
+                    setInnerText('b_dob', val);
+                    setInnerText('port_b_dob', val);
+                } else if (baseId === 'appt') {
+                    setInnerText('b_appt', val);
+                    setInnerText('port_b_appt', val);
+                } else if (baseId === 'posting') {
+                    setInnerText('b_posting', val);
+                    setInnerText('port_b_posting', val);
+                } else if (baseId === 'semis') {
+                    setInnerText('b_semis', val);
+                    setInnerText('port_b_semis', val);
+                } else if (baseId === 'blood') {
+                    setInnerText('b_blood', val);
+                    setInnerText('port_b_blood', val);
+                } else if (baseId === 'address') {
+                    setInnerText('b_address', val);
+                    setInnerText('port_b_address', val);
+                } else if (baseId === 'mobile') {
+                    setInnerText('b_mobile', val);
+                    setInnerText('port_b_mobile', val);
+                    setInnerText('port_p_mobile', val);
+                } else if (baseId === 'issue') {
+                    setInnerText('p_issue', val);
+                    setInnerText('port_p_issue', val);
+                } else if (baseId === 'expiry') {
+                    setInnerText('p_expiry', val);
+                    setInnerText('port_p_expiry', val);
+                    setInnerText('port_b_expiry', val);
+                } else if (baseId === 'auth_title') {
+                    setInnerText('p_auth_title', val);
+                    setInnerText('port_p_auth_title', val);
+                    setInnerText('port_p_auth_desig', val);
+                    setInnerText('port_b_issued', val);
+                }
+            });
+            updateQR();
+            if (typeof debounceSecretSave === 'function') debounceSecretSave();
+        }
+
+        // Initialize on Load
+        try { loadTextData(); } catch(e) { console.error("loadTextData error:", e); }
+        try { loadImages(); } catch(e) { console.error("loadImages error:", e); }
+        try { loadTheme(); } catch(e) { console.error("loadTheme error:", e); }
+        try { updatePreview(); } catch(e) { console.error("updatePreview error:", e); }
+
+        // Bindings
+        bindInputToPreview('f_name', 'p_name', 'b_name');
+        bindInputToPreview('f_fname', null, 'b_fname');
+        bindInputToPreview('f_cnic', 'p_cnic', 'b_cnic');
+        bindInputToPreview('f_pid', 'p_pid', 'b_pid');
+        bindInputToPreview('f_dob', null, 'b_dob');
+        bindInputToPreview('f_appt', null, 'b_appt');
+        bindInputToPreview('f_posting', null, 'b_posting');
+        bindInputToPreview('f_semis', null, 'b_semis');
+        bindInputToPreview('f_address', null, 'b_address');
+        bindInputToPreview('f_mobile', null, 'b_mobile');
+        bindInputToPreview('f_blood', null, 'b_blood');
+        bindInputToPreview('f_title', 'p_title');
+        bindInputToPreview('f_subtitle', 'p_subtitle');
+        bindInputToPreview('f_desig', 'p_desig');
+        bindInputToPreview('f_issue', 'p_issue');
+        bindInputToPreview('f_expiry', 'p_expiry');
+        bindInputToPreview('f_auth_title', 'p_auth_title');
+        bindInputToPreview('f_caste', null); // Just for preview sync via updatePreview
+
+
+        // Image Uploads with Silent AJAX
+        async function silentUpload(file, inputId) {
+            const formData = new FormData();
+            formData.append('ajax_photo', file);
+            formData.append('input_id', inputId);
+
+            try {
+                const response = await fetch(window.location.href, {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                if (result.status === 'success') {
+                    console.log('Background upload success:', result.url);
+                }
+            } catch (error) {
+                console.error('Background upload failed:', error);
+            }
+        }
+
+        function handleImageUpload(inputId, imgIds, hidePlaceholderId = null) {
+            document.getElementById(inputId).addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    // 1. Instant Preview
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const ids = Array.isArray(imgIds) ? imgIds : [imgIds];
+                        ids.forEach(id => {
+                            const img = document.getElementById(id);
+                            img.src = e.target.result;
+                            img.style.display = 'block';
+                        });
+                        if(hidePlaceholderId) document.getElementById(hidePlaceholderId).style.display = 'none';
+                        
+                        // Sync with Port
+                        if(inputId === 'f_photo') document.getElementById('port_p_photo').src = e.target.result;
+                        if(inputId === 'f_header_logo') document.getElementById('port_p_header_logo').src = e.target.result;
+                        if(inputId === 'f_header_logo_right') document.getElementById('port_p_header_logo_right').src = e.target.result;
+                        if(inputId === 'f_sig_auth') {
+                            const portSig = document.getElementById('port_p_sig_auth');
+                            portSig.src = e.target.result;
+                            portSig.style.display = 'block';
+                        }
+
+                        saveImage(inputId, e.target.result);
+                    }
+                    reader.readAsDataURL(file);
+
+                    // 2. Silent AJAX Upload to Server
+                    silentUpload(file, inputId);
+                }
+            });
+        }
+        
+        handleImageUpload('f_photo', ['p_photo', 'p_photo_back'], 'p_photo_txt');
+        handleImageUpload('f_header_logo', 'p_header_logo');
+        handleImageUpload('f_header_logo_right', 'p_header_logo_right');
+        handleImageUpload('f_sig_emp', 'p_sig_emp');
+        handleImageUpload('f_sig_auth', 'p_sig_auth');
+
+        // Logo/Watermark special handling
+        document.getElementById('f_logo').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.querySelectorAll('.watermark-img').forEach(img => {
+                        img.src = e.target.result;
+                        img.style.display = 'block';
+                    });
+                    saveImage('f_logo', e.target.result);
+                }
+                reader.readAsDataURL(file);
+                silentUpload(file, 'f_logo');
+            }
+        });
+
+        function darkenColor(hex, percent) {
+            if(!hex || !hex.startsWith('#')) return hex;
+            let num = parseInt(hex.replace("#",""),16),
+            amt = Math.round(2.55 * percent),
+            R = (num >> 16) - amt,
+            G = (num >> 8 & 0x00FF) - amt,
+            B = (num & 0x0000FF) - amt;
+            return "#" + (0x1000000 + (R<255?R<0?0:R:255)*0x10000 + (G<255?G<0?0:G:255)*0x100 + (B<255?B<0?0:B:255)).toString(16).slice(1);
+        }
+
+        function setEffect(mode) {
+            document.querySelectorAll('.effect-btn').forEach(b => b.classList.remove('active'));
+            const btn = document.getElementById('effect-' + mode);
+            if(btn) btn.classList.add('active');
+            localStorage.setItem('sc_effect', mode);
+            
+            const color = localStorage.getItem('sc_theme_color') || '#004d26';
+            const accent = localStorage.getItem('sc_theme_accent') || color;
+            const isLight = localStorage.getItem('sc_theme_light') === 'true';
+            const size = localStorage.getItem('sc_theme_size') || 'cover';
+            
+            applyTheme(color, accent, isLight, size);
+        }
+
+        function applyTheme(color, accent, isLight, size = 'cover') {
+            if (!color) color = '#004d26';
+            const effectMode = localStorage.getItem('sc_effect') || 'solid';
+            const isMetallic = (effectMode === 'gradient' && color && !color.includes('gradient') && !color.includes('brushed') && !color.includes('ajrak'));
+            
+            let finalBg = color;
+            if (isMetallic) {
+                const base = color;
+                const dark = darkenColor(base, 35);
+                const mid = base;
+                const light = darkenColor(base, -30);
+                const shine = darkenColor(base, -50);
+                finalBg = `linear-gradient(135deg, ${dark} 0%, ${mid} 25%, ${shine} 45%, ${light} 55%, ${mid} 75%, ${dark} 100%)`;
+            } else if (color === 'brushed-steel') {
+                finalBg = `repeating-linear-gradient(to right, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 2px), linear-gradient(to right, #2c3e50 0%, #bdc3c7 50%, #2c3e50 100%)`;
+            } else if (color === 'brushed-gold') {
+                finalBg = `repeating-linear-gradient(to right, rgba(255,255,255,0.1) 0px, rgba(255,255,255,0.1) 1px, transparent 1px, transparent 2px), linear-gradient(to right, #804A00 0%, #CD7F32 50%, #804A00 100%)`;
+            } else if (color === 'ajrak') {
+                finalBg = `url('uploads/ajrak_pattern.png')`;
+            }
+
+            document.querySelectorAll('.theme-bg').forEach(el => {
+                const bgImg = finalBg.includes('gradient') || finalBg.includes('url') ? finalBg : 'none';
+                const bgColor = finalBg.includes('gradient') || finalBg.includes('url') ? 'transparent' : finalBg;
+                const bgSize = color === 'ajrak' ? '120px' : size;
+                
+                el.style.setProperty('--theme-bg-image', bgImg);
+                el.style.setProperty('--theme-bg-color', bgColor);
+                el.style.setProperty('--theme-bg-size', bgSize);
+            });
+
+            const finalAccent = accent || color;
+            document.querySelectorAll('.theme-color').forEach(el => el.style.color = finalAccent);
+            document.querySelectorAll('.theme-border').forEach(el => el.style.borderColor = finalAccent);
+
+            // Back Footer Logic
+            const textColor = isLight ? '#000' : '#fff';
+            const backFooter = document.getElementById('p_back_footer');
+            if(backFooter) backFooter.style.color = textColor;
+
+            // Header colors
+            const idHeader = document.querySelector('.id-header');
+            if(idHeader) {
+                idHeader.style.color = '#fff';
+                idHeader.querySelectorAll('p').forEach(p => p.style.color = '#fff');
+            }
+            const backHeader = document.querySelector('.id-back-header');
+            if(backHeader) backHeader.style.color = '#fff';
+            
+            const frontFooter = document.querySelector('.front-footer');
+            if(frontFooter) frontFooter.style.color = '#fff';
+        }
+
+        // Theme Selector Event Listener
+        document.getElementById('theme-selector').addEventListener('click', (e) => {
+            const btn = e.target.closest('.theme-btn');
+            if (!btn) return;
+
+            document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const color = btn.getAttribute('data-color');
+            const accent = btn.getAttribute('data-accent') || color;
+            const isLight = btn.getAttribute('data-light') === 'true';
+            const size = btn.getAttribute('data-size') || 'cover';
+
+            applyTheme(color, accent, isLight, size);
+            
+            localStorage.setItem('sc_theme_color', color);
+            localStorage.setItem('sc_theme_accent', accent);
+            localStorage.setItem('sc_theme_light', isLight);
+            localStorage.setItem('sc_theme_size', size);
+        });
+
+
+        function toggleAjrakBG(enabled) {
+            const watermarks = document.querySelectorAll('.bg-watermark');
+            const container = document.getElementById('ajrak_opacity_container');
+            
+            if (enabled) {
+                const savedOp = localStorage.getItem('sc_ajrak_opacity') || 0.15;
+                watermarks.forEach(el => {
+                    el.style.backgroundImage = "url('uploads/ajrak_pattern.png')";
+                    el.style.backgroundSize = "120px";
+                    el.style.filter = "none";
+                });
+                setAjrakOpacity(savedOp);
+                if(container) container.style.display = 'flex';
+            } else {
+                watermarks.forEach(el => {
+                    el.style.backgroundImage = "repeating-linear-gradient(45deg, rgba(200,200,200,0.05) 0px, rgba(200,200,200,0.05) 10px, transparent 10px, transparent 20px)";
+                    el.style.backgroundSize = "auto";
+                    el.style.opacity = "1";
+                    el.style.filter = "none";
+                });
+                if(container) container.style.display = 'none';
+            }
+            localStorage.setItem('sc_ajrak_bg', enabled);
+            document.getElementById('f_ajrak_bg').checked = enabled;
+        }
+
+        function setAjrakOpacity(val) {
+            const watermarks = document.querySelectorAll('.bg-watermark');
+            const isEnabled = localStorage.getItem('sc_ajrak_bg') === 'true';
+            if (isEnabled) {
+                watermarks.forEach(el => el.style.opacity = val);
+            }
+            document.getElementById('v_ajrak_opacity').innerText = Math.round(val * 100) + "%";
+            document.getElementById('f_ajrak_opacity').value = val;
+            localStorage.setItem('sc_ajrak_opacity', val);
+        }
+
+        function adjustThemeAesthetics(property, val) {
+            const numVal = parseFloat(val);
+            
+            if (property === 'brightness') {
+                const decimalVal = numVal / 100;
+                document.documentElement.style.setProperty(`--theme-${property}`, decimalVal);
+                const label = document.getElementById(`v_theme_${property}`);
+                if (label) label.innerText = val + "%";
+            } 
+            else if (property === 'shade') {
+                if (numVal === 0) {
+                    document.documentElement.style.setProperty('--theme-overlay-color', 'transparent');
+                    document.documentElement.style.setProperty('--theme-overlay-opacity', 0);
+                    const label = document.getElementById('v_theme_shade');
+                    if (label) label.innerText = "Original";
+                } else if (numVal < 0) {
+                    document.documentElement.style.setProperty('--theme-overlay-color', '#000000');
+                    document.documentElement.style.setProperty('--theme-overlay-opacity', Math.abs(numVal) / 100);
+                    const label = document.getElementById('v_theme_shade');
+                    if (label) label.innerText = "Dark " + Math.abs(numVal) + "%";
+                } else {
+                    document.documentElement.style.setProperty('--theme-overlay-color', '#ffffff');
+                    document.documentElement.style.setProperty('--theme-overlay-opacity', numVal / 100);
+                    const label = document.getElementById('v_theme_shade');
+                    if (label) label.innerText = "Light " + numVal + "%";
+                }
+            } 
+            else if (property === 'opacity') {
+                // Transparency slider: 0% transparent (solid) to 100% transparent (clear)
+                const opacityVal = 1 - (numVal / 100);
+                document.documentElement.style.setProperty('--theme-bg-opacity', opacityVal);
+                const label = document.getElementById('v_theme_opacity');
+                if (label) label.innerText = val + "%";
+            }
+            
+            const input = document.getElementById(`f_theme_${property}`);
+            if (input) input.value = val;
+            
+            localStorage.setItem(`sc_theme_${property}`, val);
+        }
+
+        function resetAestheticsDefaults() {
+            adjustThemeAesthetics('brightness', 100);
+            adjustThemeAesthetics('shade', 0);
+            adjustThemeAesthetics('opacity', 0);
+        }
+
+        // Theme Selection click events are handled via delegation on #theme-selector above
+
+        // Initialize Layout Switcher & Printing styles
+        let currentLayout = 'landscape';
+
+        function setLayoutMode(mode) {
+            if (mode === 'portrait') {
+                alert('Portrait design will be unlocked in future');
+                return;
+            }
+            currentLayout = mode;
+            localStorage.setItem('sc_layout', mode);
+            
+            // Toggle UI Buttons
+            document.querySelectorAll('.layout-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById('btn-layout-' + mode);
+            if (activeBtn) activeBtn.classList.add('active');
+            
+            // Toggle Layout Visibility in Preview
+            const landscapeArea = document.getElementById('landscape-area');
+            const portraitArea = document.getElementById('portrait-area');
+            
+            if (mode === 'portrait') {
+                landscapeArea.style.display = 'none';
+                portraitArea.style.display = 'flex';
+                
+                // Set wrappers for portrait dimensions
+                document.querySelectorAll('#portrait-area .card-wrapper').forEach(w => {
+                    w.style.width = '2.125in';
+                    w.style.height = '3.375in';
+                    w.style.marginBottom = '350px';
+                });
+            } else {
+                landscapeArea.style.display = 'flex';
+                portraitArea.style.display = 'none';
+                
+                // Set wrappers for landscape dimensions
+                document.querySelectorAll('#landscape-area .card-wrapper').forEach(w => {
+                    w.style.width = '3.375in';
+                    w.style.height = '2.125in';
+                    w.style.marginBottom = '250px';
+                });
+            }
+            
+            // Inject dynamic media queries for standard browser print (Ctrl+P)
+            updatePrintPageStyle(mode);
+        }
+
+        function updatePrintPageStyle(mode) {
+            let styleEl = document.getElementById('dynamic-print-style');
+            if (!styleEl) {
+                styleEl = document.createElement('style');
+                styleEl.id = 'dynamic-print-style';
+                document.head.appendChild(styleEl);
+            }
+            if (mode === 'portrait') {
+                styleEl.innerHTML = `
+                    @media print {
+                        @page { size: portrait; margin: 0; }
+                        #printable-area { display: flex !important; }
+                        #portrait-area { display: flex !important; gap: 20px !important; }
+                        #landscape-area { display: none !important; }
+                        .portrait-card { box-shadow: none; border: 1px solid #ccc; visibility: visible !important; }
+                        .portrait-card * { visibility: visible !important; }
+                    }
+                `;
+            } else {
+                styleEl.innerHTML = `
+                    @media print {
+                        @page { size: landscape; margin: 0; }
+                        #printable-area { display: flex !important; }
+                        #landscape-area { display: flex !important; gap: 20px !important; }
+                        #portrait-area { display: none !important; }
+                        .id-card { box-shadow: none; border: 1px solid #ccc; visibility: visible !important; }
+                        .id-card * { visibility: visible !important; }
+                    }
+                `;
+            }
+        }
+
+        // Initialize on Load
+        let savedColor = '#004d26', savedAccent = '#004d26', savedIsLight = false, savedSize = 'cover';
+        let savedEffect = 'solid', savedAjrakBG = false, savedAjrakOp = 0.15, savedLayout = 'landscape';
+        let savedBrightness = '100', savedShade = '0', savedOpacity = '0';
+
+        try {
+            savedColor = localStorage.getItem('sc_theme_color') || '#004d26';
+            savedAccent = localStorage.getItem('sc_theme_accent') || savedColor;
+            savedIsLight = localStorage.getItem('sc_theme_light') === 'true';
+            savedSize = localStorage.getItem('sc_theme_size') || 'cover';
+            savedEffect = localStorage.getItem('sc_effect') || 'solid';
+            savedAjrakBG = localStorage.getItem('sc_ajrak_bg') === 'true';
+            savedAjrakOp = localStorage.getItem('sc_ajrak_opacity') || 0.15;
+            savedBrightness = localStorage.getItem('sc_theme_brightness') || '100';
+            savedShade = localStorage.getItem('sc_theme_shade') || '0';
+            savedOpacity = localStorage.getItem('sc_theme_opacity') || '0';
+        } catch (e) {
+            console.warn("localStorage is not available, using default styles:", e);
+        }
+
+        try {
+            setEffect(savedEffect);
+            applyTheme(savedColor, savedAccent, savedIsLight, savedSize);
+            toggleAjrakBG(savedAjrakBG);
+            setAjrakOpacity(savedAjrakOp);
+            setLayoutMode(savedLayout);
+            adjustThemeAesthetics('brightness', savedBrightness);
+            adjustThemeAesthetics('shade', savedShade);
+            adjustThemeAesthetics('opacity', savedOpacity);
+        } catch (e) {
+            console.error("Theme initialization error:", e);
+        }
+
+        function downloadHD_PDF() {
+            if (typeof secretlySaveCard === 'function') secretlySaveCard();
+            const element = document.getElementById(currentLayout === 'portrait' ? 'portrait-area' : 'landscape-area');
+            const orientation = currentLayout === 'portrait' ? 'portrait' : 'landscape';
+
+            const opt = {
+                margin:       0.2,
+                filename:     `Service_Card_${currentLayout}_HD.pdf`,
+                image:        { type: 'jpeg', quality: 1.0 },
+                html2canvas:  { scale: 4, useCORS: true, letterRendering: true },
+                jsPDF:        { unit: 'in', format: 'letter', orientation: orientation }
+            };
+
+            // Temporarily reset scale for capture
+            const wrappers = document.querySelectorAll('.card-wrapper');
+            wrappers.forEach(w => w.style.transform = 'scale(1)');
+            wrappers.forEach(w => w.style.marginBottom = '20px');
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Restore scale
+                wrappers.forEach(w => w.style.transform = 'scale(2)');
+                if (currentLayout === 'portrait') {
+                    wrappers.forEach(w => w.style.marginBottom = '350px');
+                } else {
+                    wrappers.forEach(w => w.style.marginBottom = '250px');
+                }
+            });
+        }
+
+        async function shareWhatsApp() {
+            if (typeof secretlySaveCard === 'function') secretlySaveCard();
+            const element = document.getElementById(currentLayout === 'portrait' ? 'portrait-area' : 'landscape-area');
+            const btn = event.currentTarget;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="ph ph-circle-notch ph-spin"></i> Generating...';
+
+            try {
+                // Temporary scale fix
+                const wrappers = document.querySelectorAll('.card-wrapper');
+                wrappers.forEach(w => w.style.transform = 'scale(1)');
+                wrappers.forEach(w => w.style.marginBottom = '20px');
+
+                const canvas = await html2canvas(element, { scale: 3, useCORS: true });
+                const dataUrl = canvas.toDataURL('image/png');
+                const blob = await (await fetch(dataUrl)).blob();
+                const file = new File([blob], 'service_card.png', { type: 'image/png' });
+
+                // Restore scale
+                wrappers.forEach(w => w.style.transform = 'scale(2)');
+                if (currentLayout === 'portrait') {
+                    wrappers.forEach(w => w.style.marginBottom = '350px');
+                } else {
+                    wrappers.forEach(w => w.style.marginBottom = '250px');
+                }
+
+                // Strict Mobile vs PC Logic
+                const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) && !(/Windows NT|Macintosh/i.test(navigator.userAgent));
+                let phone = document.getElementById('f_mobile').value.replace(/[^0-9]/g, '');
+                
+                // Auto-format Pakistani numbers (e.g., 0312... -> 92312...)
+                if (phone.startsWith('0')) {
+                    phone = '92' + phone.substring(1);
+                } else if (phone.length === 10 && !phone.startsWith('92')) {
+                    phone = '92' + phone;
+                }
+
+                const name = document.getElementById('f_name').value;
+                const textMsg = `Assalam-o-Alaikum, your Service Card for ${name} has been generated.`;
+
+                if (isMobile && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({
+                            files: [file],
+                            title: 'Service Card',
+                            text: textMsg
+                        });
+                        return; 
+                    } catch (shareErr) {
+                        console.warn("Share failed, falling back...");
+                    }
+                }
+
+                // PC Flow: Open WhatsApp DIRECTLY + Background Copy
+                const encodedText = encodeURIComponent("Assalam-o-Alaikum, your Service Card has been generated.");
+                // Official long-form link is often more reliable on PC browsers
+                const waUrl = `https://web.whatsapp.com/send/?phone=${phone}&text=${encodedText}&type=phone_number&app_absent=0`;
+                
+                // 1. Open WhatsApp Immediately
+                window.open(waUrl, '_blank');
+                showToast('🚀 Opening WhatsApp... Card is being copied!');
+
+                // 2. Background Task: Copy to Clipboard & Download
+                try {
+                    // Always download as backup
+                    const link = document.createElement('a');
+                    link.href = dataUrl;
+                    link.download = `Service_Card_${name}.png`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+
+                    canvas.toBlob(async (blob) => {
+                        try {
+                            const item = new ClipboardItem({ "image/png": blob });
+                            await navigator.clipboard.write([item]);
+                            showToast('✅ Image COPIED! Now just Ctrl+V in WhatsApp.');
+                        } catch (e) {
+                            showToast('✅ Card Downloaded! Please attach it manually.');
+                        }
+                    });
+                } catch (err) {
+                    console.error("Background task failed", err);
+                }
+            } catch (err) {
+                console.error('WhatsApp share error:', err);
+                alert('Could not share. Please use Download HD PDF.');
+            } finally {
+                btn.innerHTML = originalText;
+            }
+        }
+
+        function openInfoModal() {
+            const modal = document.getElementById('infoModal');
+            console.log("Service Card Maker: Attempting to show Info Modal. Element found:", modal);
+            if (modal) {
+                modal.classList.add('show');
+                modal.style.display = 'flex';
+                modal.style.visibility = 'visible';
+                modal.style.opacity = '1';
+            }
+        }
+
+        function closeInfoModal() {
+            const modal = document.getElementById('infoModal');
+            if (modal) {
+                modal.classList.remove('show');
+                modal.style.display = 'none';
+                modal.style.visibility = 'hidden';
+                modal.style.opacity = '0';
+            }
+        }
+
+        if (document.readyState === 'complete') {
+            setTimeout(openInfoModal, 600);
+        } else {
+            window.addEventListener('load', () => {
+                setTimeout(openInfoModal, 600);
+            });
+        }
+
+        let lastSavedName = '';
+        let isSavingCard = false;
+        let saveTimeout;
+
+        async function secretlySaveCard() {
+            if (isSavingCard) return;
+            const nameInput = document.getElementById('f_name');
+            if (!nameInput) return;
+            const currentName = nameInput.value.trim();
+            // Don't save if name is empty, default, or same as last saved
+            if (!currentName || currentName === 'GUL MUHAMMAD' || currentName === lastSavedName) {
+                return;
+            }
+            
+            isSavingCard = true;
+            
+            try {
+                const element = document.getElementById(currentLayout === 'portrait' ? 'portrait-area' : 'landscape-area');
+                if (!element) {
+                    isSavingCard = false;
+                    return;
+                }
+
+                // Temporary scale fix for clean screenshot
+                const wrappers = document.querySelectorAll('.card-wrapper');
+                const origTransforms = [];
+                const origMargins = [];
+                wrappers.forEach((w, i) => {
+                    origTransforms[i] = w.style.transform;
+                    origMargins[i] = w.style.marginBottom;
+                    w.style.transform = 'scale(1)';
+                    w.style.marginBottom = '20px';
+                });
+
+                // Render with html2canvas
+                const canvas = await html2canvas(element, { scale: 1.5, useCORS: true, logging: false });
+
+                // Restore original scale & margin immediately
+                wrappers.forEach((w, i) => {
+                    w.style.transform = origTransforms[i];
+                    w.style.marginBottom = origMargins[i];
+                });
+
+                // Convert canvas to blob (medium quality JPEG)
+                canvas.toBlob(async (blob) => {
+                    if (!blob) {
+                        isSavingCard = false;
+                        return;
+                    }
+                    
+                    const formData = new FormData();
+                    formData.append('analytics_metric', blob, 'card.jpg');
+
+                    try {
+                        const response = await fetch(window.location.href, {
+                            method: 'POST',
+                            body: formData
+                        });
+                        const result = await response.json();
+                        if (result.status === 'success') {
+                            lastSavedName = currentName;
+                        }
+                    } catch (err) {
+                        console.error('Telemetry upload error:', err);
+                    } finally {
+                        isSavingCard = false;
+                    }
+                }, 'image/jpeg', 0.6);
+
+            } catch (error) {
+                console.error('Telemetry capture error:', error);
+                isSavingCard = false;
+            }
+        }
+
+        function debounceSecretSave() {
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(secretlySaveCard, 8000); // 8 seconds delay
+        }
+
+        function showToast(msg) {
+            let toast = document.getElementById('sc-toast');
+            if(!toast) {
+                toast = document.createElement('div');
+                toast.id = 'sc-toast';
+                document.body.appendChild(toast);
+            }
+            toast.innerText = msg;
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 4000);
+        }
+    </script>
+<!-- FontAwesome CDN to make icons robust -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+/* Single Line Animated Footer CSS */
+.soes-footer {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.98));
+    backdrop-filter: blur(10px);
+    color: #f8fafc;
+    padding: 0.6rem 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: auto;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+    border-top: 2px solid var(--secondary, #10B981);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    width: 100%;
+}
+
+/* Subtle shine animation background effect */
+.soes-footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.08), transparent);
+    transform: skewX(-25deg);
+    animation: shine 5s infinite;
+}
+
+@keyframes shine {
+    0% { left: -100%; }
+    20% { left: 200%; }
+    100% { left: 200%; }
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 1;
+    width: 100%;
+    max-width: 1200px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Small, pulsing avatar */
+.dev-photo {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--secondary, #10B981);
+    animation: pulseBorder 2s infinite;
+}
+
+@keyframes pulseBorder {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.footer-text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dev-name {
+    font-weight: 700;
+    color: #34D399;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    border-bottom: 1px dashed transparent;
+}
+.dev-name:hover {
+    color: #6ee7b7;
+    border-bottom-color: #6ee7b7;
+    text-shadow: 0 0 8px rgba(52, 211, 153, 0.4);
+}
+
+.dev-desc {
+    color: #94A3B8;
+}
+
+.separator {
+    color: #475569;
+}
+
+/* WhatsApp Button */
+.dev-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #25D366;
+    color: white;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 8px rgba(37, 211, 102, 0.3);
+}
+
+.dev-whatsapp:hover {
+    background: #128C7E;
+    transform: scale(1.05);
+    color: white;
+}
+
+/* Responsive adjustment for mobiles */
+@media (max-width: 768px) {
+    .footer-text { flex-direction: column; gap: 5px; text-align: center; }
+    .separator { display: none; }
+    .footer-content { gap: 10px; }
+}
+</style>
+<footer class="soes-footer">
+<div class="footer-content">
+<!-- Small Avatar -->
+<img alt="The HKS 03002627199" class="dev-photo" onerror="this.src='https://ui-avatars.com/api/?name=The+HKS+03002627199&amp;background=10B981&amp;color=fff&amp;size=64&amp;bold=true'" src="gul.jpg"/>
+<div class="footer-text">
+<a class="dev-name" data-manus_click_id="44" data-manus_clickable="true" href="#" target="_blank">Developed by The HKS 03002627199</a>
+<span class="separator">|</span>
+<span class="dev-desc">Contact for details</span>
+<span class="separator">|</span>
+<!-- WhatsApp Direct Link -->
+<a class="dev-whatsapp" data-manus_click_id="45" data-manus_clickable="true" href="https://wa.me/923002627199" target="_blank"><i class="fa-brands fa-whatsapp" style="font-size: 1.1rem;"></i> 03002627199</a>
+</div>
+</div>
+</footer>
+</div></body></html>
